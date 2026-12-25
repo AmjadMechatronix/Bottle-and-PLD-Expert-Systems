@@ -1,0 +1,682 @@
+[
+  {
+    "question_id": "Q-CNV-01",
+    "station": "CONVEYOR",
+    "fact_key": "conveyor_motor_command",
+    "type": "boolean",
+    "text_en": "Is the conveyor motor receiving a RUN command from PLC / HMI?",
+    "text_ar": "هل يتلقى محرك الناقل أمر تشغيل (RUN) من نظام الـ PLC أو شاشة التشغيل؟",
+    "help_en": "Check HMI conveyor status icon or PLC digital output Q0.0 LED.",
+    "help_ar": "افحص أيقونة حالة السير في شاشة التشغيل أو لمبة خرج الـ PLC (Q0.0).",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-CNV-02",
+    "station": "CONVEYOR",
+    "fact_key": "belt_moving",
+    "type": "boolean",
+    "text_en": "Is the conveyor belt physically moving?",
+    "text_ar": "هل يتحرك سير الناقل فعلياً بالعين المجردة؟",
+    "help_en": "Observe conveyor track slats or belt markings.",
+    "help_ar": "راقب حبات السير أو علامات السير للتأكد من الحركة الفيزيائية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-CNV-03",
+    "station": "CONVEYOR",
+    "fact_key": "motor_current_status",
+    "type": "choice",
+    "text_en": "What is the motor current draw status on the VFD display / Ammeter?",
+    "text_ar": "ما هي حالة التيار المسحوب للمحرك على شاشة مغير السرعة (VFD) / الأميتر؟",
+    "choices": [
+      {"label_en": "Normal Operating Current (~2.5 - 3.8 A)", "label_ar": "تيار تشغيل طبيعي (2.5 - 3.8 أمبير)", "value": "NORMAL"},
+      {"label_en": "Excessive / High Current (>6.0 A, Near Overload)", "label_ar": "تيار مرتفع جداً (> 6.0 أمبير، قريب من الحمل الزائد)", "value": "HIGH"},
+      {"label_en": "Zero or Unloaded Low Current (<0.8 A)", "label_ar": "تيار منخفض جداً أو بدون حمل (< 0.8 أمبير)", "value": "LOW"}
+    ],
+    "relevance_conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CNV-04",
+    "station": "CONVEYOR",
+    "fact_key": "motor_shaft_rotating",
+    "type": "boolean",
+    "text_en": "Is the motor drive shaft / fan rotor rotating?",
+    "text_ar": "هل عمود المحرك / مروحة التبريد تدور بالفعل؟",
+    "help_en": "Look at motor back fan cowl or gearbox input coupling.",
+    "help_ar": "انظر لمروحة تبريد المحرك الخلفية أو قارنة دخول صندوق التروس.",
+    "relevance_conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CNV-05",
+    "station": "CONVEYOR",
+    "fact_key": "vfd_fault_contact",
+    "type": "boolean",
+    "text_en": "Is there a red FAULT light or error code on the VFD drive panel?",
+    "text_ar": "هل تظهر لمبة إنذار حمراء (FAULT) أو كود خطأ على شاشة مغير السرعة VFD؟",
+    "help_en": "Check VFD display unit in main drive panel cabinet.",
+    "help_ar": "افحص شاشة مغير السرعة داخل لوحة القدرة والتحكم الرئيسية.",
+    "relevance_conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CNV-06",
+    "station": "CONVEYOR",
+    "fact_key": "abnormal_noise_detected",
+    "type": "boolean",
+    "text_en": "Is there abnormal grinding, screeching, or rattling noise near the conveyor?",
+    "text_ar": "هل يوجد صوت طحن أو صرير أو طقطقة غير طبيعية بالقرب من مسار السير؟",
+    "help_en": "Listen near head drive pulley, return idlers, and gearbox.",
+    "help_ar": "استمع بالقرب من بكرة السحب الرئيسية، بكرات الرجوع، وصندوق التروس.",
+    "relevance_conditions": [
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CNV-07",
+    "station": "CONVEYOR",
+    "fact_key": "speed_feedback_deviation",
+    "type": "boolean",
+    "text_en": "Does the measured line speed fluctuate or deviate from the HMI setpoint?",
+    "text_ar": "هل تتذبذب سرعة السير الفعلية أو تختلف عن السرعة المطلوبة المحددة؟",
+    "help_en": "Compare HMI Target RPM vs Encoder Actual RPM trend graph.",
+    "help_ar": "قارن منحنى السرعة المستهدفة بالسرعة الفعلية المقاسة بالإنكودر.",
+    "relevance_conditions": [
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CNV-08",
+    "station": "CONVEYOR",
+    "fact_key": "safety_circuit_ok",
+    "type": "boolean",
+    "text_en": "Is the machine emergency stop / safety chain healthy (Dual-channel ON)?",
+    "text_ar": "هل دائرة أمان الطوارئ سليمة ومفعلة (كلا القناتين ON)؟",
+    "help_en": "Verify Master Safety Relay LED status (Power, CH1, CH2 solid green).",
+    "help_ar": "تأكد من إضاءة لمبات ريليه الأمان باللون الأخضر الثابت.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-CNV-09",
+    "station": "CONVEYOR",
+    "fact_key": "conveyor_pullcord_tripped",
+    "type": "boolean",
+    "text_en": "Is the conveyor side emergency pull-cord switch tripped or slack?",
+    "text_ar": "هل مفتاح حبل الطوارئ الجانبي للسير مسحوب أو مرتخٍ؟",
+    "help_en": "Inspect pull wire along full conveyor length and mechanical flag on switch.",
+    "help_ar": "افحص سلك الطوارئ الممتد على طول السير وراية المؤشر الميكانيكي للمفتاح.",
+    "relevance_conditions": [
+      {"fact_key": "safety_circuit_ok", "operator": "==", "expected_value": false}
+    ]
+  },
+  {
+    "question_id": "Q-SEN-01",
+    "station": "DETECTION",
+    "fact_key": "sensor_power_voltage",
+    "type": "choice",
+    "text_en": "What is the measured DC voltage across sensor terminals (+24V to 0V)?",
+    "text_ar": "ما هو الجهد المستمر المقاس بين أطراف تغذية الحساس (+24V و 0V)؟",
+    "choices": [
+      {"label_en": "Healthy 24VDC (23.5 - 24.8 VDC)", "label_ar": "جهد سليم 24 فولت (23.5 - 24.8 فولت مستمر)", "value": "NORMAL"},
+      {"label_en": "Low or Zero (<18 VDC / 0V)", "label_ar": "جهد منخفض أو منعدم (< 18 فولت / 0 فولت)", "value": "LOW_OR_ZERO"}
+    ],
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-SEN-02",
+    "station": "DETECTION",
+    "fact_key": "bottle_physically_present",
+    "type": "boolean",
+    "text_en": "Is a bottle placed directly in the sensor's optical detection target zone?",
+    "text_ar": "هل توجد زجاجة موضوعة مباشرة في نطاق الرؤية والكشف للحساس؟",
+    "help_en": "Position a standard production bottle directly at the sensor focal distance.",
+    "help_ar": "ضع زجاجة مطابقة للمواصفات أمام الحساس في المسافة البؤرية الصحيحة.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-SEN-03",
+    "station": "DETECTION",
+    "fact_key": "sensor_led_indicator",
+    "type": "boolean",
+    "text_en": "Is the sensor body output LED indicator lit ON?",
+    "text_ar": "هل لمبة بيان الخرج المدمجة على جسم الحساس مضاءة؟",
+    "help_en": "Observe amber or yellow LED on rear/side of the sensor barrel.",
+    "help_ar": "لاحظ لمبة الليد الصفراء/البرتقالية على جسم الحساس.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-SEN-04",
+    "station": "DETECTION",
+    "fact_key": "plc_input_active",
+    "type": "boolean",
+    "text_en": "Is the corresponding PLC Digital Input bit active (Tag = TRUE, Card LED ON)?",
+    "text_ar": "هل بت المدخل الرقمي المقابل في الـ PLC مفعل (Tag = TRUE ولمبة الكارت مضاءة)؟",
+    "help_en": "Monitor PLC programming software online monitor or input slice LED.",
+    "help_ar": "راقب المتغير أونلاين في برنامج الـ PLC أو لمبة كارت المداخل.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-SEN-05",
+    "station": "DETECTION",
+    "fact_key": "sensor_chatter_detected",
+    "type": "boolean",
+    "text_en": "Does the sensor signal rapidly flicker / chatter when a bottle passes?",
+    "text_ar": "هل تومض إشارة الحساس بسرعة وترتعش أثناء مرور الزجاجة؟",
+    "help_en": "Check for multiple trigger counts per container in PLC tag counter.",
+    "help_ar": "افحص عداد النبضات في الـ PLC للتأكد من عدم تسجيل أكثر من نبضة للعبوة الواحدة.",
+    "relevance_conditions": [
+      {"fact_key": "sensor_power_voltage", "operator": "==", "expected_value": "NORMAL"}
+    ]
+  },
+  {
+    "question_id": "Q-FED-01",
+    "station": "FEEDING",
+    "fact_key": "feeder_motor_command",
+    "type": "boolean",
+    "text_en": "Is the unscrambler feeder motor running?",
+    "text_ar": "هل محرك وحدة تغذية وتصنيف القوارير (Unscrambler) يعمل؟",
+    "help_en": "Check feeder contactor state or HMI running animation.",
+    "help_ar": "افحص حالة كونتاكتور المحرك أو مؤشر التشغيل على شاشة HMI.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-FED-02",
+    "station": "FEEDING",
+    "fact_key": "feeder_hopper_level",
+    "type": "choice",
+    "text_en": "What is the raw bottle level in the storage hopper?",
+    "text_ar": "ما هو مستوى القوارير الفارغة داخل قادوس التخزين الرئيسي؟",
+    "choices": [
+      {"label_en": "Sufficient Quantity (>30% Full)", "label_ar": "كمية كافية (أكثر من 30% ممتلئ)", "value": "SUFFICIENT"},
+      {"label_en": "Empty / Below Low Level Sensor", "label_ar": "فارغ / تحت مستوى الحساس الأدنى", "value": "EMPTY"}
+    ],
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-FED-03",
+    "station": "FEEDING",
+    "fact_key": "feeder_discharge_sensor",
+    "type": "boolean",
+    "text_en": "Are bottles exiting smoothly onto the discharge infeed track?",
+    "text_ar": "هل تخرج الزجاجات بانسيابية من مخرج التغذية إلى مسار السير؟",
+    "help_en": "Check discharge photocell pulse rate.",
+    "help_ar": "افحص تدفق القوارير على الحساس الضوئي لمخرج التغذية.",
+    "relevance_conditions": [
+      {"fact_key": "feeder_motor_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FED-04",
+    "station": "FEEDING",
+    "fact_key": "infeed_tipped_bottle_sensor",
+    "type": "boolean",
+    "text_en": "Is the fallen/tipped bottle detection sensor active at infeed?",
+    "text_ar": "هل حساس كشف القوارير الساقطة/المنقلبة مفعّل عند مدخل السير؟",
+    "help_en": "Check optical height beam near guide rail entry.",
+    "help_ar": "افحص الحساس الأفقي للكشف عن انقلاب الزجاجات عند بداية موجهات السير.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-FED-05",
+    "station": "FEEDING",
+    "fact_key": "starwheel_overload_trip",
+    "type": "boolean",
+    "text_en": "Is the infeed starwheel / timing screw mechanical torque clutch tripped?",
+    "text_ar": "هل فصل قابض الأمان الميكانيكي للنجمة الدوارة أو مسمار التغذية الحلزوني؟",
+    "help_en": "Inspect mechanical torque limiter spring collar position.",
+    "help_ar": "افحص موضع طوق قابض الأمان الميكانيكي وميكروسويتش الفصل.",
+    "relevance_conditions": [
+      {"fact_key": "feeder_motor_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FIL-01",
+    "station": "FILLING",
+    "fact_key": "filling_station_active",
+    "type": "boolean",
+    "text_en": "Is the filling station enabled and in AUTO cycle mode?",
+    "text_ar": "هل محطة التعبئة مفعلة ومضبوطة على وضع الدورة التلقائية (AUTO)؟",
+    "help_en": "Verify Filling Station Mode switch on operating console.",
+    "help_ar": "تأكد من مفتاح اختيار وضع محطة التعبئة على لوحة التشغيل.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-FIL-02",
+    "station": "FILLING",
+    "fact_key": "tank_liquid_level",
+    "type": "choice",
+    "text_en": "What is the product buffer tank liquid level?",
+    "text_ar": "ما هو مستوى السائل في خزان التجميع الخاص بمحطة التعبئة؟",
+    "choices": [
+      {"label_en": "Normal Operating Level (40% - 85%)", "label_ar": "مستوى تشغيل طبيعي (40% - 85%)", "value": "NORMAL"},
+      {"label_en": "Low Alarm Level (<20%)", "label_ar": "مستوى منخفض في نطاق الإنذار (<20%)", "value": "LOW"},
+      {"label_en": "High Overflow Level (>95%)", "label_ar": "مستوى مرتفع جداً قريب من الفيضان (>95%)", "value": "HIGH"}
+    ],
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-FIL-03",
+    "station": "FILLING",
+    "fact_key": "filling_pump_running",
+    "type": "boolean",
+    "text_en": "Is the product dosing pump motor running?",
+    "text_ar": "هل محرك مضخة توزيع وضخ السائل يعمل؟",
+    "help_en": "Check pump motor contactor or servo drive running status.",
+    "help_ar": "افحص كونتاكتور محرك المضخة أو حالة مشغل السيرفو.",
+    "relevance_conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FIL-04",
+    "station": "FILLING",
+    "fact_key": "valve_solenoid_energized",
+    "type": "boolean",
+    "text_en": "Is the filling nozzle pneumatic valve solenoid coil receiving 24V signal?",
+    "text_ar": "هل يتلقى ملف الصمام الهوائي لفوهة التعبئة إشارة التغذية 24V؟",
+    "help_en": "Check LED on solenoid DIN plug connector.",
+    "help_ar": "افحص لمبة الليد على فيشة الصمام الهوائي (DIN Plug).",
+    "relevance_conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FIL-05",
+    "station": "FILLING",
+    "fact_key": "liquid_flow_detected",
+    "type": "boolean",
+    "text_en": "Is product liquid physically dispensing from the nozzle into the container?",
+    "text_ar": "هل يتدفق السائل فعلياً من الفوهة داخل الزجاجة؟",
+    "help_en": "Visual observation of liquid stream during dosing stroke.",
+    "help_ar": "المشاهدة البصرية لتدفق السائل أثناء شوط التعبئة.",
+    "relevance_conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FIL-06",
+    "station": "FILLING",
+    "fact_key": "fill_volume_status",
+    "type": "choice",
+    "text_en": "What is the fill volume status of filled bottles?",
+    "text_ar": "ما هي حالة حجم السائل المعبأ في الزجاجات الخارجة؟",
+    "choices": [
+      {"label_en": "Correct Volume (Within ±1.5% target)", "label_ar": "حجم مضبوط وسليم (ضمن ±1.5% من المستهدف)", "value": "CORRECT"},
+      {"label_en": "Underfilled (Liquid line too low)", "label_ar": "نقص تعبئة (مستوى السائل أقل من المطلوب)", "value": "UNDERFILL"},
+      {"label_en": "Overfilled / Spilling over container mouth", "label_ar": "زيادة تعبئة / طفحان السائل خارج فوهة الزجاجة", "value": "OVERFILL"}
+    ],
+    "relevance_conditions": [
+      {"fact_key": "liquid_flow_detected", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FIL-07",
+    "station": "FILLING",
+    "fact_key": "nozzle_pressure_high",
+    "type": "boolean",
+    "text_en": "Is the nozzle manifold pressure gauge reading abnormally high (>3.5 bar)?",
+    "text_ar": "هل قراءة عداد ضغط مسطرة فوهات التعبئة مرتفعة بشكل غير طبيعي (>3.5 بار)؟",
+    "help_en": "Inspect analog sanitary pressure gauge on dispensing manifold.",
+    "help_ar": "افحص مانوميتر الضغط الصحي على خط التوزيع.",
+    "relevance_conditions": [
+      {"fact_key": "filling_pump_running", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-FIL-08",
+    "station": "FILLING",
+    "fact_key": "pump_abnormal_sound",
+    "type": "boolean",
+    "text_en": "Is the filling pump generating abnormal acoustic rattling / cavitation noise?",
+    "text_ar": "هل تصدر مضخة التعبئة صوت قرقعة أو اهتزاز غير طبيعي (ظاهرة التكوف)؟",
+    "help_en": "Listen for gravel-like sound inside pump chamber.",
+    "help_ar": "استمع لوجود صوت يشبه تكسر الحصى داخل غرفة المضخة.",
+    "relevance_conditions": [
+      {"fact_key": "filling_pump_running", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CAP-01",
+    "station": "CAPPING",
+    "fact_key": "capping_station_active",
+    "type": "boolean",
+    "text_en": "Is the capping station enabled and synchronized with conveyor indexing?",
+    "text_ar": "هل محطة تركيب الأغطية مفعلة ومتزامنة مع حركة السير؟",
+    "help_en": "Verify capping station interlock status on main screen.",
+    "help_ar": "تأكد من حالة تفعيل محطة الإغلاق في شاشة التحكم الرئيسية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-CAP-02",
+    "station": "CAPPING",
+    "fact_key": "bottle_under_capper",
+    "type": "boolean",
+    "text_en": "Is a filled bottle positioned directly beneath the capping spindle chuck?",
+    "text_ar": "هل توجد زجاجة معبأة متوقفة مباشرة تحت رأس إغلاق وتركيب الأغطية؟",
+    "help_en": "Check starwheel pocket position sensor.",
+    "help_ar": "افحص حساس موضع جيب النجمة الدوارة لمحطة الأغطية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-CAP-03",
+    "station": "CAPPING",
+    "fact_key": "cap_present_in_chute",
+    "type": "boolean",
+    "text_en": "Is a cap ready and detected at the bottom discharge tongue of the feed chute?",
+    "text_ar": "هل يوجد غطاء جاهز ومكتشف عند لسان مخرج مجرى التلقيم المنحدر؟",
+    "help_en": "Check cap track optical fiber sensor LED.",
+    "help_ar": "افحص لمبة حساس الألياف الضوئية على لسان مجرى الأغطية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-CAP-04",
+    "station": "CAPPING",
+    "fact_key": "capping_spindle_motor_running",
+    "type": "boolean",
+    "text_en": "Is the capping spindle rotation drive motor running?",
+    "text_ar": "هل محرك تدوير وربط رأس الأغطية يدور؟",
+    "help_en": "Observe capping chuck rotation during descending stroke.",
+    "help_ar": "لاحظ دوران رأس الربط أثناء شوط النزول.",
+    "relevance_conditions": [
+      {"fact_key": "capping_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CAP-05",
+    "station": "CAPPING",
+    "fact_key": "cap_applied_to_bottle",
+    "type": "boolean",
+    "text_en": "Was the cap transferred and placed onto the bottle neck?",
+    "text_ar": "هل تم نقل الغطاء ووضعه فعلياً على عنق الزجاجة؟",
+    "help_en": "Visual check of bottle neck as it leaves capping turret.",
+    "help_ar": "فحص بصري لعنق الزجاجة أثناء خروجها من برج الإغلاق.",
+    "relevance_conditions": [
+      {"fact_key": "bottle_under_capper", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CAP-06",
+    "station": "CAPPING",
+    "fact_key": "capping_torque_status",
+    "type": "choice",
+    "text_en": "What is the measured capping torque application status?",
+    "text_ar": "ما هي حالة عزم الربط المطبق على الغطاء؟",
+    "choices": [
+      {"label_en": "Correct Hermetic Torque (1.8 - 2.5 Nm)", "label_ar": "عزم إحكام سليم ومعاير (1.8 - 2.5 نيوتن.متر)", "value": "NORMAL"},
+      {"label_en": "Low Torque (Loose Cap / Spindle Slip)", "label_ar": "عزم منخفض (غطاء غير محكم / انزلاق الرأس)", "value": "LOW_TORQUE"},
+      {"label_en": "Premature High Torque Spike (Cross-Threading)", "label_ar": "عزم مرتفع مبكر جداً (سن مقلوب / ميلان الغطاء)", "value": "PREMATURE_HIGH"}
+    ],
+    "relevance_conditions": [
+      {"fact_key": "cap_applied_to_bottle", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-CAP-07",
+    "station": "CAPPING",
+    "fact_key": "cap_height_sensor",
+    "type": "choice",
+    "text_en": "What does the post-capping cap height / level sensor indicate?",
+    "text_ar": "ماذا يشير حساس قياس استواء وارتفاع الغطاء بعد التركيب؟",
+    "choices": [
+      {"label_en": "Normal Flush Seating Height", "label_ar": "ارتفاع واستواء طبيعي مطابق للمواصفات", "value": "NORMAL"},
+      {"label_en": "High / Tilted / Cocked Cap", "label_ar": "غطاء مائل أو مرتفع عن مستوى الانطباق", "value": "HIGH_TILTED"}
+    ],
+    "relevance_conditions": [
+      {"fact_key": "cap_applied_to_bottle", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-LBL-01",
+    "station": "LABELING",
+    "fact_key": "labeling_station_active",
+    "type": "boolean",
+    "text_en": "Is the automatic labeling machine enabled and in RUN state?",
+    "text_ar": "هل ماكينة وضع الملصقات التلقائية مفعلة وفي وضع التشغيل (RUN)؟",
+    "help_en": "Check labeler power switch and safety interlock door status.",
+    "help_ar": "افحص مفتاح تشغيل ماكينة الملصقات وأبواب الحماية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-LBL-02",
+    "station": "LABELING",
+    "fact_key": "label_web_tension_ok",
+    "type": "boolean",
+    "text_en": "Is the label backing paper web tight with correct dancer arm tension?",
+    "text_ar": "هل شريط ورق سحب الملصقات مشدود ومضبوط بذراع الشد (Dancer Arm)؟",
+    "help_en": "Dancer arm should be floating in middle operating zone.",
+    "help_ar": "يجب أن يكون ذراع الشد مستقراً في المنطقة الوسطى للتشغيل.",
+    "relevance_conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-LBL-03",
+    "station": "LABELING",
+    "fact_key": "label_sensor_detects_label",
+    "type": "boolean",
+    "text_en": "Does the label fork sensor detect label presence on backing strip?",
+    "text_ar": "هل حساس الفواصل الضوئي (Fork Sensor) يستشعر وجود الملصق على الشريط؟",
+    "help_en": "Look at fork sensor LED switching between label and liner gap.",
+    "help_ar": "راقب تبديل لمبة الحساس بين جسم الملصق والفراغ الفاصل.",
+    "relevance_conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-LBL-04",
+    "station": "LABELING",
+    "fact_key": "label_feed_motor_running",
+    "type": "boolean",
+    "text_en": "Is the label stepper/servo feed motor dispensing labels when triggered?",
+    "text_ar": "هل محرك السيرفو الخاص بسحب وفرز الملصقات يدور عند وصول إشارة القدح؟",
+    "help_en": "Observe traction pinch roller rotation.",
+    "help_ar": "راقب دوران درافيل السحب والكبح المطاطية.",
+    "relevance_conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-LBL-05",
+    "station": "LABELING",
+    "fact_key": "label_applied_to_bottle",
+    "type": "boolean",
+    "text_en": "Is the adhesive label transferring and adhering onto the bottle body?",
+    "text_ar": "هل ينتقل الملصق ويلتصق فعلياً على جسم الزجاجة؟",
+    "help_en": "Check bottle passing through wrap-around station belt.",
+    "help_ar": "افحص الزجاجة أثناء مرورها عبر سير لف وفرد الملصق.",
+    "relevance_conditions": [
+      {"fact_key": "label_feed_motor_running", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-LBL-06",
+    "station": "LABELING",
+    "fact_key": "label_alignment_status",
+    "type": "choice",
+    "text_en": "What is the physical alignment quality of applied labels?",
+    "text_ar": "ما هي جودة واستقامة وضع الملصق على الزجاجة؟",
+    "choices": [
+      {"label_en": "Straight & Smooth (Zero wrinkles/skew)", "label_ar": "مستقيم وناعم (خالٍ من التجاعيد والانحراف)", "value": "STRAIGHT"},
+      {"label_en": "Skewed / Tilted / Spiral Creased", "label_ar": "مائل / منجرف / يحتوي على تجاعيد مائلة", "value": "SKEWED"}
+    ],
+    "relevance_conditions": [
+      {"fact_key": "label_applied_to_bottle", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-LBL-07",
+    "station": "LABELING",
+    "fact_key": "label_wrap_alarm",
+    "type": "boolean",
+    "text_en": "Is a label wrapping around the drive traction rollers / peel beak?",
+    "text_ar": "هل التفت إحدى الملصقات حول درافيل السحب أو شفرة التقشير؟",
+    "help_en": "Inspect dispensing beak for glue stickiness.",
+    "help_ar": "افحص حافة شفرة التقشير بحثاً عن التصاق الغراء.",
+    "relevance_conditions": [
+      {"fact_key": "label_applied_to_bottle", "operator": "==", "expected_value": false}
+    ]
+  },
+  {
+    "question_id": "Q-VIS-01",
+    "station": "VISION",
+    "fact_key": "vision_system_enabled",
+    "type": "boolean",
+    "text_en": "Is the automated vision inspection system software running and ONLINE?",
+    "text_ar": "هل برنامج نظام الفحص البصري الذكي يعمل وفي وضع الاتصال (ONLINE)؟",
+    "help_en": "Check Industrial PC vision software runtime taskbar icon.",
+    "help_ar": "افحص شاشة جهاز الكمبيوتر الصناعي وبرنامج معالجة الصور.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-VIS-02",
+    "station": "VISION",
+    "fact_key": "camera_power_ok",
+    "type": "boolean",
+    "text_en": "Is the 24VDC auxiliary power LED lit on the back of the camera?",
+    "text_ar": "هل لمبة بيان التغذية 24VDC مضاءة خلف جسم الكاميرا الصناعية؟",
+    "help_en": "Check power/status LED on camera backplate.",
+    "help_ar": "افحص لمبة Power خلف الكاميرا الصناعية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-VIS-03",
+    "station": "VISION",
+    "fact_key": "camera_communication_active",
+    "type": "boolean",
+    "text_en": "Is GigE / USB3 communication active (Camera detected in software)?",
+    "text_ar": "هل اتصال الشبكة (GigE / USB3) نشط والكاميرا متعرفة في البرنامج؟",
+    "help_en": "Verify live frame grabber status in vision suite.",
+    "help_ar": "تأكد من استقبال الإطارات الحية في برنامج الرؤية.",
+    "relevance_conditions": [
+      {"fact_key": "camera_power_ok", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-VIS-04",
+    "station": "VISION",
+    "fact_key": "lighting_strobe_active",
+    "type": "boolean",
+    "text_en": "Does the LED illumination ring flash brightly when a bottle triggers camera?",
+    "text_ar": "هل تومض حلقة إضاءة الليدات الفلاشية بقوة لحظة مرور الزجاجة؟",
+    "help_en": "Observe strobe flash synchronized with bottle trigger photocell.",
+    "help_ar": "لاحظ وميض الفلاش المتزامن مع إشارة حساس التقاط الصورة.",
+    "relevance_conditions": [
+      {"fact_key": "camera_communication_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-VIS-05",
+    "station": "VISION",
+    "fact_key": "image_clarity_score",
+    "type": "choice",
+    "text_en": "How is the image sharpness and clarity on the vision live monitor?",
+    "text_ar": "ما هو مستوى وضوح ونقاء الصورة على شاشة المراقبة الحية للكاميرا؟",
+    "choices": [
+      {"label_en": "Sharp & Focused (High Contrast Edges)", "label_ar": "حادة وبؤرة ممتازة (تباين حواف عالي)", "value": "SHARP"},
+      {"label_en": "Blurred / Out of Focus / Fogged Lens", "label_ar": "ضبابية / خارج البؤرة / عدسة متسخة أو معتمة", "value": "BLURRED"}
+    ],
+    "relevance_conditions": [
+      {"fact_key": "lighting_strobe_active", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-REJ-01",
+    "station": "REJECT",
+    "fact_key": "reject_trigger_command",
+    "type": "boolean",
+    "text_en": "Did the PLC / Vision issue a REJECT pulse command for a defective bottle?",
+    "text_ar": "هل أرسل الـ PLC / نظام الرؤية نبضة أمر استبعاد (REJECT) لعبوة معيبة؟",
+    "help_en": "Check PLC reject queue bit in shift register.",
+    "help_ar": "افحص بت أمر الاستبعاد في مسجل الإزاحة (Shift Register).",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-REJ-02",
+    "station": "REJECT",
+    "fact_key": "reject_piston_extended_sensor",
+    "type": "boolean",
+    "text_en": "Did the pneumatic pusher cylinder extend when commanded?",
+    "text_ar": "هل خرج ذراع أسطوانة الدفع الهوائية للأمام عند تلقي أمر الاستبعاد؟",
+    "help_en": "Observe cylinder extension stroke or magnetic reed switch LED.",
+    "help_ar": "راقب شوط خروج البستم أو لمبة الحساس المغناطيسي الأمامي.",
+    "relevance_conditions": [
+      {"fact_key": "reject_trigger_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-REJ-03",
+    "station": "REJECT",
+    "fact_key": "defective_bottle_left_line",
+    "type": "boolean",
+    "text_en": "Did the defective container get pushed completely off the main conveyor belt?",
+    "text_ar": "هل تم دفع القارورة المعيبة بالكامل خارج مسار السير الرئيسي؟",
+    "help_en": "Verify defective bottle landed in reject chute bin.",
+    "help_ar": "تأكد من سقوط القارورة المعيبة في مجرى صندوق الاستبعاد.",
+    "relevance_conditions": [
+      {"fact_key": "reject_trigger_command", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-REJ-04",
+    "station": "REJECT",
+    "fact_key": "reject_bin_level_sensor",
+    "type": "choice",
+    "text_en": "What is the status of the reject collection bin level sensor?",
+    "text_ar": "ما هي حالة حساس مستوى صندوق تجميع العبوات المستبعدة؟",
+    "choices": [
+      {"label_en": "Normal Space Available", "label_ar": "مساحة متوفرة طبيعية", "value": "OK"},
+      {"label_en": "Full Bin Alarm (Optical Beam Blocked)", "label_ar": "إنذار امتلاء الصندوق (الشعاع الضوئي محجوب)", "value": "FULL"}
+    ],
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-PLC-01",
+    "station": "SAFETY_PLC",
+    "fact_key": "main_safety_relay_healthy",
+    "type": "boolean",
+    "text_en": "Is the Master Safety Relay in energized RUN state (no safety trip)?",
+    "text_ar": "هل ريليه الأمان الرئيسي في حالة تشغيل سليمة (لا يوجد فصل أمان)؟",
+    "help_en": "Check Safety Relay status LED on main control panel.",
+    "help_ar": "افحص لمبة ريليه الأمان في لوحة التحكم الرئيسية.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-PLC-02",
+    "station": "SAFETY_PLC",
+    "fact_key": "plc_cpu_running",
+    "type": "boolean",
+    "text_en": "Is the PLC CPU in RUN mode with green RUN LED solid ON?",
+    "text_ar": "هل وحدة معالجة الـ PLC (CPU) في وضع RUN ولمبة البيان خضراء ثابتة؟",
+    "help_en": "Observe Siemens / Rockwell PLC CPU front LED indicators.",
+    "help_ar": "راقب لمبات البيان على واجهة وحدة المعالجة المركزية للـ PLC.",
+    "relevance_conditions": []
+  },
+  {
+    "question_id": "Q-PLC-03",
+    "station": "SAFETY_PLC",
+    "fact_key": "fieldbus_io_healthy",
+    "type": "boolean",
+    "text_en": "Are all remote IO islands and fieldbus nodes communicating without Bus Faults?",
+    "text_ar": "هل جميع جزر المداخل والمخارج الطرفية وشبكة الاتصال تعمل بدون أخطاء (Bus Fault)؟",
+    "help_en": "Verify no blinking red BF/SF LEDs on distributed IO modules.",
+    "help_ar": "تأكد من عدم وميض لمبات BF أو SF الحمراء على كروت التوزيع.",
+    "relevance_conditions": [
+      {"fact_key": "plc_cpu_running", "operator": "==", "expected_value": true}
+    ]
+  },
+  {
+    "question_id": "Q-PLC-04",
+    "station": "SAFETY_PLC",
+    "fact_key": "main_air_pressure_bar",
+    "type": "numeric",
+    "text_en": "What is the plant main pneumatic line pressure reading (in bar)?",
+    "text_ar": "ما هي قراءة عداد ضغط شبكة الهواء المضغوط الرئيسية للماكينة (بالبار)؟",
+    "help_en": "Read main FRL pressure dial (Nominal is 6.0 - 7.0 bar).",
+    "help_ar": "اقرأ عداد وحدة الخدمة الرئيسية FRL (المعدل الطبيعي 6.0 - 7.0 بار).",
+    "relevance_conditions": []
+  }
+]

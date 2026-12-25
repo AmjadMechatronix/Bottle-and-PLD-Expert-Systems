@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller / Build Artifacts
+build/
+*.manifest
+*.spec.bak
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local IDE and System caches
+.vscode/
+.idea/
+.antigravitycli/
+Thumbs.db
+Desktop.ini
+
+# SQLite databases (optional, comment out if tracking default db)
+# *.db

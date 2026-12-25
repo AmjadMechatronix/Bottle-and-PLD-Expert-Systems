@@ -1,0 +1,216 @@
+{
+  "rules": [
+    {
+      "id": "R01",
+      "name": "Conveyor Mechanical Jam",
+      "name_ar": "انحشار ميكانيكي في السير الناقل",
+      "station": "Conveyor",
+      "severity": "HIGH",
+      "conditions": {
+        "motor_on": true,
+        "bottle_present": true,
+        "conveyor_moving": false,
+        "encoder_speed": 0
+      },
+      "causes": [
+        "وجود جسم عالق في السير",
+        "مشكلة في الحزام الناقل",
+        "حمل زائد على المحرك"
+      ],
+      "recommendation": [
+        "إيقاف خط الإنتاج",
+        "فحص السير الناقل",
+        "إزالة الجسم العالق",
+        "فحص المحرك والحزام"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Conveyor Motor Failure",
+      "name_ar": "تعطل محرك السير الناقل",
+      "station": "Conveyor",
+      "severity": "HIGH",
+      "conditions": {
+        "motor_on": false,
+        "conveyor_command": true
+      },
+      "causes": [
+        "تعطل المحرك",
+        "انقطاع التغذية",
+        "مشكلة في دائرة التحكم"
+      ],
+      "recommendation": [
+        "فحص مصدر التغذية",
+        "فحص المحرك",
+        "فحص دائرة التحكم"
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Bottle Sensor Failure",
+      "name_ar": "عطل حساس وجود القارورة",
+      "station": "Conveyor",
+      "severity": "MEDIUM",
+      "conditions": {
+        "bottle_expected": true,
+        "bottle_sensor": false
+      },
+      "causes": [
+        "اتساخ الحساس",
+        "تلف الحساس",
+        "مشكلة في التوصيلات"
+      ],
+      "recommendation": [
+        "تنظيف الحساس",
+        "فحص التوصيلات",
+        "اختبار الحساس"
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Filling Valve Failure",
+      "name_ar": "عطل صمام التعبئة",
+      "station": "Filling",
+      "severity": "HIGH",
+      "conditions": {
+        "filling_command": true,
+        "valve_feedback": false
+      },
+      "causes": [
+        "تلف صمام التعبئة",
+        "مشكلة كهربائية",
+        "انخفاض ضغط التشغيل"
+      ],
+      "recommendation": [
+        "فحص الصمام",
+        "فحص التوصيلات",
+        "فحص ضغط التشغيل"
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Low Filling Level",
+      "name_ar": "انخفاض مستوى التعبئة",
+      "station": "Filling",
+      "severity": "MEDIUM",
+      "conditions": {
+        "filling_active": true,
+        "fill_level_low": true
+      },
+      "causes": [
+        "زمن تعبئة غير كاف",
+        "انخفاض تدفق الخل",
+        "مشكلة في الصمام"
+      ],
+      "recommendation": [
+        "فحص زمن التعبئة",
+        "فحص تدفق السائل",
+        "فحص صمام التعبئة"
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Cap Missing",
+      "name_ar": "غطاء مفقود",
+      "station": "Capping",
+      "severity": "MEDIUM",
+      "conditions": {
+        "bottle_present": true,
+        "cap_sensor": false
+      },
+      "causes": [
+        "عدم وصول الغطاء",
+        "مشكلة في وحدة التغذية",
+        "خلل في حساس الغطاء"
+      ],
+      "recommendation": [
+        "فحص وحدة تغذية الأغطية",
+        "فحص حساس الغطاء",
+        "التأكد من توفر الأغطية"
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "Label Missing",
+      "name_ar": "ملصق مفقود",
+      "station": "Labeling",
+      "severity": "MEDIUM",
+      "conditions": {
+        "bottle_present": true,
+        "label_sensor": false
+      },
+      "causes": [
+        "عدم توفر الملصق",
+        "مشكلة في وحدة اللصق",
+        "خلل في الحساس"
+      ],
+      "recommendation": [
+        "فحص وحدة الملصقات",
+        "فحص الحساس",
+        "تعبئة رول الملصقات"
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "Label Misalignment",
+      "name_ar": "انحراف الملصق",
+      "station": "Labeling",
+      "severity": "LOW",
+      "conditions": {
+        "label_present": true,
+        "label_alignment": false
+      },
+      "causes": [
+        "عدم محاذاة وحدة اللصق",
+        "سرعة غير مناسبة",
+        "مشكلة في توجيه القارورة"
+      ],
+      "recommendation": [
+        "ضبط وحدة اللصق",
+        "فحص سرعة السير",
+        "فحص توجيه القارورة"
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "Motor Overheating",
+      "name_ar": "ارتفاع حرارة المحرك",
+      "station": "Motor",
+      "severity": "HIGH",
+      "conditions": {
+        "motor_temperature_high": true
+      },
+      "causes": [
+        "حمل زائد",
+        "ضعف التهوية",
+        "مشكلة في المحرك"
+      ],
+      "recommendation": [
+        "إيقاف المحرك",
+        "فحص الحمل",
+        "فحص التهوية",
+        "فحص المحرك"
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "Low Air Pressure",
+      "name_ar": "انخفاض ضغط الهواء",
+      "station": "Pneumatic",
+      "severity": "HIGH",
+      "conditions": {
+        "air_pressure_low": true
+      },
+      "causes": [
+        "تسرب هواء",
+        "ضعف الضاغط",
+        "مشكلة في منظم الضغط"
+      ],
+      "recommendation": [
+        "فحص خطوط الهواء",
+        "فحص الضاغط",
+        "فحص منظم الضغط"
+      ]
+    }
+  ]
+}

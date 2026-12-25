@@ -1,0 +1,205 @@
+[
+  {
+    "scenario_id": "SCN-01",
+    "name_en": "Conveyor Mechanical Blockage (Bottle Jam)",
+    "name_ar": "انحشار ميكانيكي بسير الناقل (تكدس زجاجات)",
+    "station": "CONVEYOR",
+    "expected_fault": "FLT-CNV-JAM",
+    "description_en": "A glass bottle broke at the transfer junction, jamming the belt. Motor draws high overload current while the belt is completely stationary.",
+    "description_ar": "انكسرت زجاجة عند نقطة التقاء السير مما أدى لقفش السير. المحرك يسحب تياراً زائداً بينما السير متوقف تماماً.",
+    "tags": {
+      "MOTOR_CONVEYOR_RUN": true,
+      "MOTOR_CONVEYOR_CURRENT": "HIGH",
+      "CONVEYOR_BELT_MOVING": false,
+      "SENSOR_CONVEYOR_SPEED": 0.0,
+      "PLC_SAFETY_CHAIN_OK": true
+    },
+    "facts": {
+      "conveyor_motor_command": true,
+      "motor_current_status": "HIGH",
+      "belt_moving": false,
+      "safety_circuit_ok": true
+    }
+  },
+  {
+    "scenario_id": "SCN-02",
+    "name_en": "Optical Proximity Sensor Misalignment",
+    "name_ar": "اختلال محاذاة الحساس الضوئي / اتساخ العدسة",
+    "station": "DETECTION",
+    "expected_fault": "FLT-SEN-OPT-ALIGN",
+    "description_en": "Bottles are passing directly in front of the bottle infeed sensor, but sensor LED remains OFF due to product splashing and beam offset.",
+    "description_ar": "القوارير تمر مباشرة أمام حساس الدخول، لكن لمبة الحساس مطفأة بسبب رذاذ السوائل وانحراف زاوية التثبيت.",
+    "tags": {
+      "SENSOR_24V_SUPPLY": 24.2,
+      "SENSOR_BOTTLE_PRESENT": true,
+      "SENSOR_LED_STATUS": false,
+      "PLC_INPUT_SENSOR_BIT": false
+    },
+    "facts": {
+      "sensor_power_voltage": "NORMAL",
+      "sensor_led_indicator": false,
+      "bottle_physically_present": true,
+      "plc_input_active": false
+    }
+  },
+  {
+    "scenario_id": "SCN-03",
+    "name_en": "Filling Liquid Buffer Tank Depleted",
+    "name_ar": "انخفاض / نفاد مستوى سائل التعبئة بالخزان",
+    "station": "FILLING",
+    "expected_fault": "FLT-FIL-LOW-TANK",
+    "description_en": "The product supply batch tank emptied upstream. Filling buffer tank level dropped below low-level alarm switch, disabling dosing pump.",
+    "description_ar": "نفد السائل من خزان الخلط الرئيسي، مما أدى لانخفاض مستوى خزان التعبئة وتفعيل إنذار التوقف التلقائي لمضخة التعبئة.",
+    "tags": {
+      "FILL_STATION_AUTO_ENABLE": true,
+      "TANK_LEVEL_ANALOG_PCT": 8.5,
+      "TANK_LOW_LEVEL_SWITCH": true,
+      "FILL_PUMP_RUN_CMD": false
+    },
+    "facts": {
+      "filling_station_active": true,
+      "tank_liquid_level": "LOW",
+      "filling_pump_running": false
+    }
+  },
+  {
+    "scenario_id": "SCN-04",
+    "name_en": "Filling Nozzle Clogged / High Pressure",
+    "name_ar": "انسداد فوهة التعبئة / ارتفاع ضغط الضخ",
+    "station": "FILLING",
+    "expected_fault": "FLT-FIL-NOZZLE-CLOG",
+    "description_en": "Pulp solids clogged the anti-drip nozzle mesh. Pressure spiked above 3.8 bar while dispensed volume dropped to abnormal trickle.",
+    "description_ar": "تراكمت رواسب صلبة في شبكة فوهة التعبئة، مما رفع ضغط الخط فوق 3.8 بار مع انخفاض حاد في كمية التدفق.",
+    "tags": {
+      "FILL_STATION_AUTO_ENABLE": true,
+      "FILL_VALVE_SOLENOID_24V": true,
+      "FILL_PUMP_RUN_CMD": true,
+      "NOZZLE_PRESSURE_BAR": 4.1,
+      "FLOWMETER_RATE_LPM": 0.3
+    },
+    "facts": {
+      "filling_station_active": true,
+      "valve_solenoid_energized": true,
+      "filling_pump_running": true,
+      "nozzle_pressure_high": true,
+      "liquid_flow_rate": "ABNORMAL_LOW"
+    }
+  },
+  {
+    "scenario_id": "SCN-05",
+    "name_en": "Capping Feed Chute Jam / Chute Empty",
+    "name_ar": "نفاد الأغطية في مجرى التغذية / انحشار الهزاز",
+    "station": "CAPPING",
+    "expected_fault": "FLT-CAP-EMPTY-CHUTE",
+    "description_en": "A deformed plastic cap jammed sideways inside the gravity feed track. No caps are reaching the pickup tongue.",
+    "description_ar": "غطاء بلاستيكي مشوه انحشر في مجرى الانزلاق، مما أوقف وصول الأغطية إلى لسان التسليم.",
+    "tags": {
+      "CAP_STATION_ENABLED": true,
+      "BOTTLE_IN_CAP_STARWHEEL": true,
+      "CAP_CHUTE_OPTICAL_SENSOR": false,
+      "CAP_BOWL_RUNNING": true
+    },
+    "facts": {
+      "capping_station_active": true,
+      "cap_present_in_chute": false,
+      "bottle_under_capper": true
+    }
+  },
+  {
+    "scenario_id": "SCN-06",
+    "name_en": "Capping Head Magnetic Clutch Slipping (Loose Caps)",
+    "name_ar": "انزلاق رأس الإغلاق المغناطيسي (أغطية غير محكمة)",
+    "station": "CAPPING",
+    "expected_fault": "FLT-CAP-TORQUE-SLIP",
+    "description_en": "Capping chuck rubber insert is worn, resulting in low torque and loose caps failing sealing requirements.",
+    "description_ar": "تآكلت بطانة رأس الكبس المطاطية، مما أدى لانخفاض عزم الربط وخروج أغطية غير محكمة الإغلاق.",
+    "tags": {
+      "CAP_STATION_ENABLED": true,
+      "CAP_SPINDLE_MOTOR_RUN": true,
+      "CAP_PRESENT_ON_BOTTLE": true,
+      "TORQUE_TRANSDUCER_NM": 0.9
+    },
+    "facts": {
+      "capping_station_active": true,
+      "capping_spindle_motor_running": true,
+      "cap_applied_to_bottle": true,
+      "capping_torque_status": "LOW_TORQUE"
+    }
+  },
+  {
+    "scenario_id": "SCN-07",
+    "name_en": "Label Roll Depleted / Web Rupture",
+    "name_ar": "نفاد بكرة الملصقات / انقطاع شريط التغذية",
+    "station": "LABELING",
+    "expected_fault": "FLT-LBL-ROLL-EMPTY",
+    "description_en": "The adhesive label roll has reached the end of the reel. Backing paper tension dropped to zero and label fork sensor sees nothing.",
+    "description_ar": "انتهت بكرة الملصقات بالكامل، فانعدم شد شريط السحب وتوقف حساس الفواصل عن التقاط أي ملصق.",
+    "tags": {
+      "LABELER_AUTO_RUN": true,
+      "LABEL_DANCER_ARM_TENSION": false,
+      "LABEL_FORK_SENSOR_ACTIVE": false
+    },
+    "facts": {
+      "labeling_station_active": true,
+      "label_web_tension_ok": false,
+      "label_sensor_detects_label": false
+    }
+  },
+  {
+    "scenario_id": "SCN-08",
+    "name_en": "Label Application Skew / Misalignment",
+    "name_ar": "ميلان وانحراف وضع الملصق على القارورة",
+    "station": "LABELING",
+    "expected_fault": "FLT-LBL-SKEW-ALIGN",
+    "description_en": "Applicator peel plate angle shifted, causing applied labels to wrap crooked with diagonal air creases.",
+    "description_ar": "انحرفت زاوية شفرة التقشير، مما سبب وضع الملصقات مائلة وبها تجاعيد هوائية.",
+    "tags": {
+      "LABELER_AUTO_RUN": true,
+      "LABEL_APPLIED_STATUS": true,
+      "LABEL_ALIGNMENT_STATUS": "SKEWED"
+    },
+    "facts": {
+      "labeling_station_active": true,
+      "label_applied_to_bottle": true,
+      "label_alignment_status": "SKEWED"
+    }
+  },
+  {
+    "scenario_id": "SCN-09",
+    "name_en": "Camera GigE Communication Lost",
+    "name_ar": "انقطاع اتصال الكاميرا الصناعية بالشبكة",
+    "station": "VISION",
+    "expected_fault": "FLT-VIS-CAM-COMM-LOST",
+    "description_en": "Camera has 24V power, but the vision PC lost network connectivity to the GigE camera IP address.",
+    "description_ar": "الكاميرا واصلها جهد 24V ولكن جهاز معالجة الصور فقد الاتصال بعنوان IP الكاميرا.",
+    "tags": {
+      "VISION_PC_ONLINE": true,
+      "CAMERA_24V_POWER_OK": true,
+      "CAMERA_ETH_LINK_ACTIVE": false
+    },
+    "facts": {
+      "vision_system_enabled": true,
+      "camera_power_ok": true,
+      "camera_communication_active": false
+    }
+  },
+  {
+    "scenario_id": "SCN-10",
+    "name_en": "Pneumatic Reject Pusher Piston Seized",
+    "name_ar": "عطل أسطوانة استبعاد المعيب / تعليق البستم",
+    "station": "REJECT",
+    "expected_fault": "FLT-REJ-CYLINDER-SEIZED",
+    "description_en": "Vision triggered reject solenoid for a defective uncapped bottle, but the pneumatic cylinder failed to stroke, letting defect pass!",
+    "description_ar": "أرسلت الكاميرا أمر استبعاد لزجاجة معيبة بدون غطاء، لكن بستم الاستبعاد لم يخرج فمرت الزجاجة المعيبة!",
+    "tags": {
+      "REJECT_PLC_OUTPUT_CMD": true,
+      "REJECT_CYLINDER_EXT_SENSOR": false,
+      "DEFECT_PASSED_DOWNSTREAM": true
+    },
+    "facts": {
+      "reject_trigger_command": true,
+      "reject_piston_extended_sensor": false,
+      "defective_bottle_left_line": false
+    }
+  }
+]

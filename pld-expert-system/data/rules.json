@@ -1,0 +1,1493 @@
+[
+  {
+    "rule_id": "R-CNV-001",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-JAM",
+    "fault_name_en": "Conveyor Mechanical Jam / Blockage",
+    "fault_name_ar": "انحشار ميكانيكي / انسداد في سير الناقل",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "motor_current_status", "operator": "==", "expected_value": "HIGH", "weight": 3},
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "The conveyor drive motor is receiving a run command and drawing excessive current above nominal load, but the conveyor belt remains stationary. This confirms a severe mechanical obstruction or locked roller/bearing.",
+    "explanation_ar": "المحرك يتلقى أمر التشغيل ويسحب تياراً كهربائياً مرتفعاً أعلى من المعدل الطبيعي، بينما السير متوقف تماماً عن الحركة. هذا يثبت وجود انحشار ميكانيكي حاد أو احتجاز رولمان بلي/بكرة.",
+    "possible_causes_en": [
+      "Fallen or shattered bottle wedged in transfer bridge or side guide",
+      "Seized conveyor drive shaft bearing or idle pulley",
+      "Drive chain / timing belt entangled or caught on foreign object",
+      "Motor gearbox mechanical lockup or tooth failure"
+    ],
+    "possible_causes_ar": [
+      "سقوط أو انحشار زجاجة مكسورة في جسر النقل أو موجهات السير",
+      "تلف أو قفش رولمان بلي عمود الإدارة أو البكرة الحرة",
+      "تداخل أو التفاف جنزير نقل الحركة مع جسم غريب",
+      "قفش ميكانيكي في صندوق التروس (Gearbox) للمحرك"
+    ],
+    "recommendations_en": [
+      "1. Press local E-Stop and execute Lockout/Tagout (LOTO) procedure.",
+      "2. Visually inspect the full belt track for lodged containers or shards.",
+      "3. Disengage motor drive chain and rotate conveyor shaft manually to test friction.",
+      "4. Check bearing temperature and lubrication levels.",
+      "5. Clear obstruction, reset VFD thermal trip, and test run at low speed."
+    ],
+    "recommendations_ar": [
+      "1. اضغط زر التوقف الطارئ وطبق إجراءات العزل والسلامة (LOTO).",
+      "2. افحص مسار السير بالكامل بالعين المجردة للبحث عن زجاج مكسور أو عبوات منحشرة.",
+      "3. افصل جنزير الإدارة وحرك عمود الناقل يدوياً للتأكد من سلاسة الدوران.",
+      "4. افحص درجة حرارة المحامل (Bearings) ومستوى التزييت.",
+      "5. أزل العائق وأعد ضبط قاطع الحماية الحراري ثم شغل السير بسرعة منخفضة للتجربة."
+    ],
+    "derived_facts": {"conveyor_status": "LOCKED"}
+  },
+  {
+    "rule_id": "R-CNV-002",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-SLIP",
+    "fault_name_en": "Drive Belt Slippage / Tension Loss",
+    "fault_name_ar": "انزلاق سير الناقل / ارتخاء الشد",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "motor_current_status", "operator": "==", "expected_value": "NORMAL", "weight": 2},
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "motor_shaft_rotating", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "The motor shaft is rotating with normal current draw, but the conveyor belt is not moving. This indicates that mechanical power is not transferring to the belt due to a loose belt tensioner, broken coupling key, or worn drive pulley.",
+    "explanation_ar": "عمود المحرك يدور وتيار السحب طبيعي، لكن السير لا يتحرك. يشير هذا إلى عدم انتقال الحركة الميكانيكية إلى السير بسبب ارتخاء شداد السير، كسر خابور القارنة، أو تآكل بطانة بكرة السحب.",
+    "possible_causes_en": [
+      "Conveyor tensioning jack screws loosened or misaligned",
+      "Drive pulley rubber lagging worn smooth or contaminated with lubricant",
+      "Sheared shaft keyway on motor-to-roller coupling"
+    ],
+    "possible_causes_ar": [
+      "ارتخاء براغي شد السير أو اختلال المحاذاة",
+      "تآكل الغطاء المطاطي لبكرة الإدارة أو تلوثه بالزيت/الشحم",
+      "انكسار خابور نقل الحركة بين المحرك والبكرة"
+    ],
+    "recommendations_en": [
+      "1. Stop conveyor and verify drive shaft coupling key integrity.",
+      "2. Adjust pneumatic or mechanical tensioners to specified tension rating.",
+      "3. Clean drive pulley surface from liquid product or grease residue.",
+      "4. Restart and monitor linear speed sensor feedback."
+    ],
+    "recommendations_ar": [
+      "1. أوقف السير وتأكد من سلامة خابور القارنة بين المحرك والعمود.",
+      "2. اضبط شداد السير الهوائي أو الميكانيكي حسب معايير الشد المحددة.",
+      "3. نظف سطح بكرة السحب من أي رواسب سائلة أو شحوم مسببة للانزلاق.",
+      "4. أعد التشغيل وراقب قراءة حساس السرعة الخطية."
+    ]
+  },
+  {
+    "rule_id": "R-CNV-003",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-VFD",
+    "fault_name_en": "Conveyor VFD / Inverter Fault",
+    "fault_name_ar": "عطل مغير السرعة (VFD / Inverter) لسير الناقل",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "vfd_fault_contact", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "motor_shaft_rotating", "operator": "==", "expected_value": false, "weight": 2}
+    ],
+    "explanation_en": "The PLC issued a run command to the conveyor, but the Variable Frequency Drive (VFD) has tripped with an internal fault relay energized.",
+    "explanation_ar": "أرسل الـ PLC أمر تشغيل للسير، لكن مغير السرعة (VFD) فصل بسبب خطأ داخلي وأطلق إشارة إنذار.",
+    "possible_causes_en": [
+      "VFD overcurrent, overvoltage or DC bus undervoltage",
+      "Motor thermal overload trip (PTC sensor open)",
+      "Braking resistor overheated or open circuit"
+    ],
+    "possible_causes_ar": [
+      "فصل الـ VFD بسبب زيادة تيار، زيادة جهد، أو انخفاض جهد ناقل DC",
+      "فصل الحماية الحرارية للمحرك (حساس PTC مفتوح)",
+      "ارتفاع حرارة مقاومة الفرملة أو انقطاع دائرتها"
+    ],
+    "recommendations_en": [
+      "1. Read fault code on the VFD digital operator panel (e.g. F0001 Overcurrent).",
+      "2. Inspect motor insulation resistance with a megohmmeter if ground fault indicated.",
+      "3. Check control cabinet cooling fan and ventilation filters.",
+      "4. Clear fault on VFD keypad after resolving root electrical issue."
+    ],
+    "recommendations_ar": [
+      "1. اقرأ كود العطل على شاشة الـ VFD (مثل F0001 أو زيادة التيار).",
+      "2. افحص عزل ملفات المحرك باستخدام جهاز Megger في حال وجود خطأ تأريض.",
+      "3. تأكد من عمل مروحة تبريد لوحة الكهرباء ونظافة فلاتر التهوية.",
+      "4. أعد ضبط الإنذار من لوحة الـ VFD بعد التأكد من زوال السبب الكهربائي."
+    ]
+  },
+  {
+    "rule_id": "R-CNV-004",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-SPEED-DEV",
+    "fault_name_en": "Conveyor Speed Tracking Mismatch",
+    "fault_name_ar": "اختلاف وتذبذب في سرعة سير الناقل",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "speed_feedback_deviation", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "The conveyor is moving, but the tachometer/encoder feedback deviates significantly from the target setpoint, causing line synchronization jitter.",
+    "explanation_ar": "السير يتحرك ولكن قراءة إنكودر السرعة تختلف عن السرعة المستهدفة، مما يسبب عدم تزامن حركة القوارير بين المحطات.",
+    "possible_causes_en": [
+      "Rotary encoder coupling loose or slipping",
+      "PID speed controller parameters out of calibration",
+      "Fluctuating 0-10V / 4-20mA analog speed reference signal"
+    ],
+    "possible_causes_ar": [
+      "ارتخاء قارنة إنكودر قياس السرعة أو انزلاقه",
+      "عدم ضبط معاملات تحكم السرعة PID في نظام التحكم",
+      "تذبذب في إشارة التحكم التناظرية (0-10V أو 4-20mA)"
+    ],
+    "recommendations_en": [
+      "1. Inspect encoder mechanical coupling and alignment.",
+      "2. Verify analog signal cable shielding and ground reference to eliminate electrical noise.",
+      "3. Calibrate VFD ramp rate and speed gain parameters."
+    ],
+    "recommendations_ar": [
+      "1. افحص القارنة الميكانيكية للإنكودر وتأكد من ثباتها.",
+      "2. تأكد من شيلد سلك إشارة التحكم والتأريض لعزل التشويش الكهربائي.",
+      "3. عاير زمن التسارع (Ramp Rate) ومعاملات سرعة الـ VFD."
+    ]
+  },
+  {
+    "rule_id": "R-CNV-005",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-ESTOP",
+    "fault_name_en": "Conveyor Pull-Cord / Safety Gate Tripped",
+    "fault_name_ar": "تفعيل حبل إيقاف الطوارئ أو بوابة الأمان للسير",
+    "severity": "CRITICAL",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": false, "weight": 2},
+      {"fact_key": "safety_circuit_ok", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "conveyor_pullcord_tripped", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Conveyor emergency pull-wire switch has been pulled or safety fence interlock switch opened, cutting power to safety contactors.",
+    "explanation_ar": "تم سحب حبل الطوارئ الجانبي أو فتح مفتاح إنترلوك سياج الحماية، مما فصل تغذية موصلات الأمان الرئيسية.",
+    "possible_causes_en": [
+      "Operator manual actuation due to hazard",
+      "Pull-wire mechanical slack or broken cable spring",
+      "Safety interlock tongue switch misaligned on perimeter guard"
+    ],
+    "possible_causes_ar": [
+      "تدخل يدوي من الفني/المشغل بسبب خطر مباشر",
+      "ارتخاء ميكانيكي في سلك الطوارئ أو تلف سوستة الشد",
+      "اختلال محاذاة لسان مفتاح الأمان لبوابة السياج الواقي"
+    ],
+    "recommendations_en": [
+      "1. Verify area is clear of personnel and mechanical hazard.",
+      "2. Reset mechanical latch on pull-cord switch.",
+      "3. Close all safety enclosure doors and press Master Safety Reset."
+    ],
+    "recommendations_ar": [
+      "1. تأكد من خلو منطقة السير من العمال وأي خطر ميكانيكي.",
+      "2. أعد تصفير المقبض الميكانيكي لمفتاح حبل الطوارئ.",
+      "3. أغلق جميع أبواب الحماية واضغط زر إعادة تعيين الأمان (Safety Reset)."
+    ]
+  },
+  {
+    "rule_id": "R-CNV-006",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-NOISE",
+    "fault_name_en": "Gearbox / Bearing Abnormal Acoustic Vibration",
+    "fault_name_ar": "اهتزاز وضوضاء غير طبيعية في صندوق التروس / المحامل",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "abnormal_noise_detected", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "motor_current_status", "operator": "==", "expected_value": "NORMAL", "weight": 1}
+    ],
+    "explanation_en": "Conveyor runs and moves belt, but loud grinding or rattling noise is present near drive unit. Indicates imminent bearing breakdown or dry gear teeth.",
+    "explanation_ar": "السير يعمل ويتحرك لكن يصدر صوت احتكاك أو طقطقة قوية بجانب وحدة الإدارة. يشير هذا لقرب انهيار رولمان بلي أو جفاف زيت صندوق التروس.",
+    "possible_causes_en": [
+      "Insufficient or contaminated synthetic oil in worm/helical gearbox",
+      "Pitted bearing raceway on drive head roller",
+      "Misaligned drive sprockets causing chain clatter"
+    ],
+    "possible_causes_ar": [
+      "نقص أو تلوث زيت التروس التخليقي في صندوق التروس",
+      "تآكل ونقر في مسار رولمان بلي أسطوانة السحب الرئيسية",
+      "عدم محاذاة التروس المسننة مما يسبب صدمات في الجنزير"
+    ],
+    "recommendations_en": [
+      "1. Check oil sight glass on conveyor gearbox; replenish ISO VG 220/320 gear oil if low.",
+      "2. Use vibration probe or infrared thermometer to identify overheated bearing block.",
+      "3. Schedule bearing replacement during next changeover maintenance."
+    ],
+    "recommendations_ar": [
+      "1. افحص عدسة مستوى الزيت في صندوق التروس وزود زيت التروس الموصى به.",
+      "2. استخدم مقياس الاهتزازات أو مقياس الحرارة بالأشعة لتحديد كرسي التحميل التالف.",
+      "3. جدول استبدال رولمان بلي خلال فترة التوقف الدورية القادمة."
+    ]
+  },
+  {
+    "rule_id": "R-CNV-007",
+    "station": "CONVEYOR",
+    "fault_code": "FLT-CNV-CHAIN-BREAK",
+    "fault_name_en": "Conveyor Slat Chain Breakage / Disconnection",
+    "fault_name_ar": "انقطاع أو انفصال جنزير حبات سير الناقل",
+    "severity": "CRITICAL",
+    "conditions": [
+      {"fact_key": "conveyor_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "motor_current_status", "operator": "==", "expected_value": "LOW", "weight": 3},
+      {"fact_key": "motor_shaft_rotating", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "belt_moving", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Motor runs unloaded (low current) and rotates drive sprocket, but conveyor chain does not advance. Indicates broken master connecting link or snapped plastic slat pin.",
+    "explanation_ar": "المحرك يدور بدون حمل (تيار منخفض) ويدير الترس المسنن، لكن جنزير السير متوقف. يشير هذا لانقطاع القفل الرئيسي للجنزير أو كسر بنز الربط بين الحبات.",
+    "possible_causes_en": [
+      "Fatigue fracture of plastic conveyor chain link pin",
+      "Master link circlip fallen off during operation",
+      "Severe wear on conveyor wear-strips (UHMW guide tracks)"
+    ],
+    "possible_causes_ar": [
+      "كسر إجهادي في بنز وصلات الجنزير البلاستيكية",
+      "سقوط تيلة القفل الرئيسي (Circlip) أثناء الدوران",
+      "تآكل شديد في شرائح الانزلاق التيفلون (UHMW Wear strips)"
+    ],
+    "recommendations_en": [
+      "1. Stop line and lock out motor disconnect switch.",
+      "2. Locate separated chain links and inspect for sheared connector pins.",
+      "3. Insert new chain link segment and secure with reinforced connecting pin.",
+      "4. Check conveyor return track rollers before tensioning."
+    ],
+    "recommendations_ar": [
+      "1. أوقف الخط واقفل مفتاح عزل قدرة المحرك.",
+      "2. حدد موضع انفصال الجنزير وافحص بنوز التوصيل المكسورة.",
+      "3. ركب وصلة جنزير جديدة وأحكم تثبيت بنز القفل المقوى.",
+      "4. افحص بكرات مسار الرجوع للجنزير قبل إعادة الشد."
+    ]
+  },
+  {
+    "rule_id": "R-FED-001",
+    "station": "FEEDING",
+    "fault_code": "FLT-FED-HOPPER-JAM",
+    "fault_name_en": "Infeed Hopper / Unscrambler Bottle Jam",
+    "fault_name_ar": "انحشار زجاجات في قادوس التغذية / المصنّف",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "feeder_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "feeder_discharge_sensor", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "feeder_hopper_level", "operator": "==", "expected_value": "SUFFICIENT", "weight": 2}
+    ],
+    "explanation_en": "The unscrambler feeder motor is running and hopper has bottles, but no bottles are exiting the discharge chute onto the line.",
+    "explanation_ar": "محرك وحدة التغذية والمصنّف يعمل ويوجد مخزون قوارير في القادوس، ولكن لا تخرج أي زجاجات من فوهة التغذية إلى خط السير.",
+    "possible_causes_en": [
+      "Bottles wedged or bridging at feed throat",
+      "Rotary unscrambler orienting hook broken or bent",
+      "Infeed air ionization assist blower nozzle disconnected"
+    ],
+    "possible_causes_ar": [
+      "تشابك وتكدس القوارير عند عنق مخرج القادوس (Bridging)",
+      "كسر أو انثناء أصابع توجيه الزجاجات في المصنّف الدوار",
+      "انفصال أنبوب هواء التوجيه والتأيين الهوائي"
+    ],
+    "recommendations_en": [
+      "1. Stop unscrambler feeder safely.",
+      "2. Clear bridged bottles manually from the hopper exit throat.",
+      "3. Verify unscrambler disc pocket clearance against bottle diameter.",
+      "4. Check air assist pressure regulator (set to 4.5 - 6 bar)."
+    ],
+    "recommendations_ar": [
+      "1. أوقف وحدة التغذية بطريقة آمنة.",
+      "2. أزل التكدس وفك تشابك القوارير عند مدخل التفريغ يدوياً.",
+      "3. تأكد من خلوص جيوب قرص التصنيف ومطابقتها لقطر الزجاجة.",
+      "4. افحص منظم ضغط هواء التوجيه وتأكد من ثباته بين 4.5 إلى 6 بار."
+    ]
+  },
+  {
+    "rule_id": "R-FED-002",
+    "station": "FEEDING",
+    "fault_code": "FLT-FED-EMPTY",
+    "fault_name_en": "Bottle Infeed Hopper Empty",
+    "fault_name_ar": "نفاد القوارير في قادوس التغذية الرئيسي",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "feeder_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "feeder_hopper_level", "operator": "==", "expected_value": "EMPTY", "weight": 3},
+      {"fact_key": "feeder_discharge_sensor", "operator": "==", "expected_value": false, "weight": 2}
+    ],
+    "explanation_en": "The infeed hopper low-level sensor is active and discharge is depleted. Raw bottles need to be replenished.",
+    "explanation_ar": "حساس المستوى المنخفض لقادوس التغذية مفعّل والمخرج فارغ. القوارير الفارغة نفدت وتحتاج لإعادة تعبئة.",
+    "possible_causes_en": [
+      "Operator failed to replenish empty bottle bin",
+      "Bulk hopper elevator feeder stopped or tripped"
+    ],
+    "possible_causes_ar": [
+      "عدم تزويد القادوس بزجاجات فارغة جديدة من قبل المشغل",
+      "توقف رافعة التغذية المركزية أو فصل قاطعها"
+    ],
+    "recommendations_en": [
+      "1. Load fresh batch of bottles into infeed hopper elevator.",
+      "2. Verify hopper ultrasonic level sensor optic face is clean.",
+      "3. Resume automatic feeding."
+    ],
+    "recommendations_ar": [
+      "1. عبئ دفعة جديدة من القوارير الفارغة في رافعة القادوس.",
+      "2. تأكد من نظافة سطح حساس المستوى بالموجات فوق الصوتية.",
+      "3. استأنف دورة التغذية التلقائية."
+    ]
+  },
+  {
+    "rule_id": "R-FED-003",
+    "station": "FEEDING",
+    "fault_code": "FLT-FED-GUIDE-ALIGN",
+    "fault_name_en": "Infeed Guide Rails Width Misalignment / Bottle Tip-Over",
+    "fault_name_ar": "اختلال عرض موجهات الدخول / انقلاب القوارير",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "feeder_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "infeed_tipped_bottle_sensor", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Tipped bottle sensor at infeed conveyor entry is tripped continuously. Bottles are falling over due to incorrect guide rail spacing.",
+    "explanation_ar": "حساس انقلاب القوارير عند مدخل السير مفعّل باستمرار. القوارير تسقط وتنقلب بسبب اتساع أو ضيق المسافة بين موجهات التوجيه الجانبية.",
+    "possible_causes_en": [
+      "Guide rail handwheel adjustment shifted after format changeover",
+      "Excessive infeed conveyor speed causing bottle vibration",
+      "Damaged or warped conveyor chain slat"
+    ],
+    "possible_causes_ar": [
+      "تحرك ذراع ضبط موجهات السير بعد تغيير مقاس الزجاجة",
+      "سرعة دخول مفرطة تسبب اهتزاز القوارير وعدم استقرارها",
+      "انثناء أو تضرر إحدى حبات جنزير السير البلاستيكي"
+    ],
+    "recommendations_en": [
+      "1. Stop conveyor infeed section.",
+      "2. Adjust guide rails using format gauge (bottle diameter + 1.5mm clearance).",
+      "3. Check conveyor track smoothness and lower infeed acceleration curve."
+    ],
+    "recommendations_ar": [
+      "1. أوقف قسم الدخول في السير الناقل.",
+      "2. اضبط الموجهات الجانبية باستخدام قالب المعايرة (قطر الزجاجة + 1.5 مم خلوص).",
+      "3. تأكد من استواء مسار السير وقلل منحنى تسارع الدخول."
+    ]
+  },
+  {
+    "rule_id": "R-FED-004",
+    "station": "FEEDING",
+    "fault_code": "FLT-FED-STARWHEEL-TORQUE",
+    "fault_name_en": "Infeed Timing Screw / Starwheel Mechanical Overload",
+    "fault_name_ar": "حمل زائد على مسمار التغذية الحلزوني / النجمة الدوارة",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "feeder_motor_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "starwheel_overload_trip", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Infeed timing screw or starwheel safety torque limiter clutch slipped due to an obstruction or wrong pitch container.",
+    "explanation_ar": "فصل قابض الأمان الميكانيكي لمسمار التغذية الحلزوني أو النجمة الدوارة بسبب انحشار أو إدخال عبوة بمقاس غير مطابق.",
+    "possible_causes_en": [
+      "Two bottles squeezed into a single pocket of the infeed timing scroll",
+      "Starwheel mechanical torque clutch shear pin cracked",
+      "Wrong format parts installed for running product recipe"
+    ],
+    "possible_causes_ar": [
+      "انحشار زجاجتين في جيب واحد داخل المسمار الحلزوني لتحديد المسافات",
+      "انكسار بنز أمان القابض الميكانيكي للنجمة الدوارة",
+      "تركيب أجزاء فورمات وتغيير مقاسات غير مطابقة للوصفة الحالية"
+    ],
+    "recommendations_en": [
+      "1. Inspect timing scroll infeed pocket and remove crushed container.",
+      "2. Check torque clutch microswitch engagement.",
+      "3. Reset starwheel mechanical indexing position."
+    ],
+    "recommendations_ar": [
+      "1. افحص جيوب مسمار التغذية وأزل العبوة المهشمة.",
+      "2. تأكد من رجوع الميكروسويتش الخاص بقابض الأمان لموضعه.",
+      "3. أعد ضبط نقطة التزامن الميكانيكية للنجمة الدوارة."
+    ]
+  },
+  {
+    "rule_id": "R-SEN-001",
+    "station": "DETECTION",
+    "fault_code": "FLT-SEN-OPT-ALIGN",
+    "fault_name_en": "Optical Proximity Sensor Misalignment / Dirty Lens",
+    "fault_name_ar": "اختلال محاذاة الحساس الضوئي / اتساخ العدسة",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "sensor_power_voltage", "operator": "==", "expected_value": "NORMAL", "weight": 2},
+      {"fact_key": "sensor_led_indicator", "operator": "==", "expected_value": false, "weight": 2},
+      {"fact_key": "bottle_physically_present", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "plc_input_active", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "A bottle is physically placed directly in front of the sensor and 24VDC power is healthy, but the sensor LED indicator and PLC digital input remain OFF. Indicates dirty optics or misaligned light beam.",
+    "explanation_ar": "الزجاجة موجودة فعلياً أمام الحساس وجهد الـ 24VDC سليم، لكن لمبة بيان الحساس ومدخل الـ PLC غير مفعلين. يدل على اتساخ العدسة أو انحراف زاوية الشعاع الضوئي.",
+    "possible_causes_en": [
+      "Liquid splash, dust, or condensation on optical lens face",
+      "Sensor mounting bracket loose or shifted out of focal target line",
+      "Reflector plate dirty, missing, or misaligned (for retro-reflective models)",
+      "Sensitivity potentiometer adjusted too low"
+    ],
+    "possible_causes_ar": [
+      "رذاذ سوائل، غبار، أو تكاثف بخار على سطح عدسة الحساس",
+      "ارتخاء قاعدة تثبيت الحساس وانحرافها عن نقطة التركيز",
+      "اتساخ أو سقوط العاكس المقابل (في حساسات Retro-reflective)",
+      "مفتاح ضبط الحساسية (Potentiometer) مضبوط على حساسية منخفضة جداً"
+    ],
+    "recommendations_en": [
+      "1. Wipe optical lens and reflector gently with isopropyl alcohol and microfiber cloth.",
+      "2. Realine sensor beam until amber/green target LED turns solid ON.",
+      "3. Adjust sensitivity trimmer clockwise until stable detection is achieved with clear bottles."
+    ],
+    "recommendations_ar": [
+      "1. امسح عدسة الحساس والعاكس بلطف بقطعة قماش ناعمة وكحول إيزوبروبيل.",
+      "2. أعد ضبط زاوية الشعاع حتى تضيء لمبة الحالة الخضراء/البرتقالية بثبات.",
+      "3. لف مسمار الحساسية باتجاه عقارب الساعة حتى يتم الكشف الموثوق للزجاجات الشفافة."
+    ]
+  },
+  {
+    "rule_id": "R-SEN-002",
+    "station": "DETECTION",
+    "fault_code": "FLT-SEN-PWR-LOSS",
+    "fault_name_en": "Sensor 24VDC Auxiliary Power Failure / Blown Fuse",
+    "fault_name_ar": "انقطاع تغذية الحساس 24VDC / احتراق فيوز الحماية",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "sensor_power_voltage", "operator": "==", "expected_value": "LOW_OR_ZERO", "weight": 3},
+      {"fact_key": "sensor_led_indicator", "operator": "==", "expected_value": false, "weight": 2},
+      {"fact_key": "plc_input_active", "operator": "==", "expected_value": false, "weight": 2}
+    ],
+    "explanation_en": "Sensor operating voltage measured across Pin 1 (+24V) and Pin 3 (0V) is zero or below 18VDC threshold.",
+    "explanation_ar": "الجهد المقاس بين الطرف 1 (+24V) والطرف 3 (0V) للحساس منعدم أو أقل من 18VDC.",
+    "possible_causes_en": [
+      "Blown miniature glass fuse or electronic circuit breaker (ECB) tripped in IO junction box",
+      "24VDC switched-mode power supply (SMPS) failure or overloaded bus",
+      "Sensor cable severed or connector loose"
+    ],
+    "possible_causes_ar": [
+      "احتراق فيوز الحماية أو فصل قاطع الـ 24V الإلكتروني في لوحة الربط",
+      "عطل وحدة التغذية 24VDC SMPS أو زيادة الحمل على الخط",
+      "قطع في كابل الحساس أو ارتخاء قابس M12"
+    ],
+    "recommendations_en": [
+      "1. Measure 24VDC bus voltage at terminal block with multimeter.",
+      "2. Check and replace blown fuse (check for downstream short circuits first).",
+      "3. Inspect M12 connector pins for corrosion or bent pins."
+    ],
+    "recommendations_ar": [
+      "1. قس جهد خط الـ 24VDC على أطراف التوصيل بجهاز الملتيميتر.",
+      "2. افحص واستبدل الفيوز التالف (وتأكد من عدم وجود قفلة كهربائية أولاً).",
+      "3. افحص سنون قابس M12 للتأكد من عدم وجود كسر أو أكسدة."
+    ]
+  },
+  {
+    "rule_id": "R-SEN-003",
+    "station": "DETECTION",
+    "fault_code": "FLT-SEN-PLC-DI-FAIL",
+    "fault_name_en": "PLC Digital Input Channel Failure / Broken Signal Wire",
+    "fault_name_ar": "عطل قناة مدخل الـ PLC الرقمي / انقطاع سلك الإشارة",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "sensor_power_voltage", "operator": "==", "expected_value": "NORMAL", "weight": 2},
+      {"fact_key": "sensor_led_indicator", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "bottle_physically_present", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "plc_input_active", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Sensor senses the bottle and its onboard LED is lit ON, but the corresponding PLC input bit in the controller tag register remains FALSE.",
+    "explanation_ar": "الحساس يستشعر الزجاجة ولمبة بيانه مضاءة، ولكن مدخل الـ PLC المخصص له في لوحة التحكم لا يزال غير مفعل (FALSE).",
+    "possible_causes_en": [
+      "Broken black signal wire (Pin 4) in drag chain cable track",
+      "Loose screw terminal on PLC input module rack",
+      "Burned optocoupler on PLC digital input card channel",
+      "Sensor output transistor (PNP/NPN) burned out due to previous short circuit"
+    ],
+    "possible_causes_ar": [
+      "انقطاع سلك الإشارة الأسود (Pin 4) داخل مجرى الكابلات المتحرك",
+      "ارتخاء برغي التوصيل على كارت المداخل في الـ PLC",
+      "تلف عازل الإشارة الضوئي (Optocoupler) للقناة في كارت الـ PLC",
+      "احتراق ترانزستور الخرج (PNP/NPN) في الحساس إثر تماس سابق"
+    ],
+    "recommendations_en": [
+      "1. Measure voltage between signal wire (black) and 0V when sensor triggers (+24V expected for PNP).",
+      "2. Perform continuity test from sensor cable end to PLC terminal strip.",
+      "3. If 24V reaches PLC terminal but LED is dark, reassign signal to a spare PLC input channel."
+    ],
+    "recommendations_ar": [
+      "1. قس الجهد بين سلك الإشارة والطرف السالب عند تفعيل الحساس (متوقع +24V لحساسات PNP).",
+      "2. قم بفحص استمرارية التوصيل (Continuity) للسلك من الحساس إلى الـ PLC.",
+      "3. إذا كان الجهد يصل للطرف ولمبة كارت الـ PLC مطفأة، انقل السلك إلى قناة احتياطية (Spare Channel)."
+    ]
+  },
+  {
+    "rule_id": "R-SEN-004",
+    "station": "DETECTION",
+    "fault_code": "FLT-SEN-STUCK-ON",
+    "fault_name_en": "Sensor Contact Short-Circuit / Stuck in ON State",
+    "fault_name_ar": "تماس كهربائي بالحساس / تعليق الحساس في وضع التشغيل الدائم",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "bottle_physically_present", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "sensor_led_indicator", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "plc_input_active", "operator": "==", "expected_value": true, "weight": 2}
+    ],
+    "explanation_en": "No bottle is present on the conveyor, but the detection sensor and PLC input are continuously ON. This causes false triggering and bottle indexing halts.",
+    "explanation_ar": "لا توجد أي زجاجة على السير، لكن الحساس ومدخل الـ PLC في حالة تفعيل مستمرة. هذا يؤدي لإشارات خاطئة وتوقف تتابع حركة القوارير.",
+    "possible_causes_en": [
+      "Reflective background object (e.g. shiny stainless steel guide) bouncing light beam",
+      "Output transistor shorted internally to +24V rail",
+      "Accumulation of dust / moisture simulating physical object"
+    ],
+    "possible_causes_ar": [
+      "انعكاس الشعاع على جسم خلفي لامع (مثل صاج الستانلس ستيل للموجه)",
+      "تلف ترانزستور الخرج ووجود قفلة داخلية مع خط +24V",
+      "تراكم رواسب غبار أو رطوبة على العدسة مما يحاكي وجود جسم"
+    ],
+    "recommendations_en": [
+      "1. Check sensor background suppression setting (BGS).",
+      "2. Disconnect signal wire; if PLC input drops to 0, replace failed sensor.",
+      "3. Apply matte anti-glare tape on opposite stainless steel bracket."
+    ],
+    "recommendations_ar": [
+      "1. اضبط خاصية إخماد الخلفية (Background Suppression) في الحساس.",
+      "2. افصل سلك الإشارة؛ إذا هبط دخل الـ PLC للصفر، استبدل الحساس التالف.",
+      "3. ضع شريطاً عاتماً مانعاً للانعكاس على الصاج المقابل للحساس."
+    ]
+  },
+  {
+    "rule_id": "R-SEN-005",
+    "station": "DETECTION",
+    "fault_code": "FLT-SEN-DEBOUNCE-NOISE",
+    "fault_name_en": "Sensor Signal Chatter / Debounce Time Too Low",
+    "fault_name_ar": "تذبذب واهتزاز إشارة الحساس / زمن الفلترة (Debounce) قصير جداً",
+    "severity": "LOW",
+    "conditions": [
+      {"fact_key": "sensor_power_voltage", "operator": "==", "expected_value": "NORMAL", "weight": 2},
+      {"fact_key": "sensor_chatter_detected", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Sensor output triggers multiple erratic pulses per single passing bottle, causing double-counting errors in PLC logic.",
+    "explanation_ar": "الحساس يولد نبضات متكررة سريعة للزجاجة الواحدة أثناء مرورها، مما يسبب أخطاء عد مزدوج في برنامج التحكم.",
+    "possible_causes_en": [
+      "Clear plastic container ribs causing multiple reflections",
+      "Machine frame vibration shaking the sensor bracket",
+      "PLC digital input filter time configured below 2ms"
+    ],
+    "possible_causes_ar": [
+      "تعرجات القارورة الشفافة تكسر الشعاع الضوئي عدة مرات",
+      "اهتزاز شاسيه الماكينة مما يرج حامل الحساس",
+      "زمن فلترة المدخل الرقمي في الـ PLC مضبوط على أقل من 2 مللي ثانية"
+    ],
+    "recommendations_en": [
+      "1. Increase PLC input module hardware filter debounce time to 10ms.",
+      "2. Switch sensor mode to Clear Container Detection (CCD) mode.",
+      "3. Dampen mechanical bracket mounting."
+    ],
+    "recommendations_ar": [
+      "1. ارفع زمن فلترة المدخل في كارت الـ PLC إلى 10 مللي ثانية.",
+      "2. حول وضع الحساس إلى وضع كشف الأجسام الشفافة (Clear Object Mode).",
+      "3. ثبت حامل الحساس بعوازل مطاطية لامتصاص الاهتزازات."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-001",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-LOW-TANK",
+    "fault_name_en": "Product Buffer Tank Level Depleted / Dry Run Alarm",
+    "fault_name_ar": "انخفاض / نفاد مستوى السائل في خزان التغذية",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "tank_liquid_level", "operator": "==", "expected_value": "LOW", "weight": 3},
+      {"fact_key": "filling_pump_running", "operator": "==", "expected_value": false, "weight": 2}
+    ],
+    "explanation_en": "The liquid reservoir buffer tank level has dropped below minimum operating limit. Filling pump is interlocked to prevent dry running.",
+    "explanation_ar": "انخفض مستوى السائل في خزان التجميع إلى ما دون الحد الأدنى الآمن. مضخة التعبئة متوقفة تلقائياً لمنع التشغيل الجاف.",
+    "possible_causes_en": [
+      "Bulk liquid supply valve closed or upstream batch supply empty",
+      "Inlet supply pump tripped or in manual stop",
+      "Hydrostatic tank level transmitter out of calibration"
+    ],
+    "possible_causes_ar": [
+      "محبس التغذية الرئيسي مغلق أو نفاد خزان الخلط والتجهيز",
+      "فصل مضخة التزويد الرئيسية أو وضعها على الإيقاف اليدوي",
+      "اختلال معايرة حساس المستوى الهيدروستاتيكي في الخزان"
+    ],
+    "recommendations_en": [
+      "1. Verify upstream batch supply tank has product available.",
+      "2. Open main pneumatic product feed valve to refill buffer tank.",
+      "3. Confirm low level switch resets before enabling automatic fill cycle."
+    ],
+    "recommendations_ar": [
+      "1. تأكد من توفر السائل في خزان التجهيز والخلط الرئيسي للمصنع.",
+      "2. افتح محبس التزويد الهوائي لإعادة ملء خزان المحطة.",
+      "3. تأكد من زوال إشارة الحساس المنخفض قبل إعادة تشغيل دورة التعبئة."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-002",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-VALVE-FAIL",
+    "fault_name_en": "Filling Valve Actuator Pneumatic Failure / Seizure",
+    "fault_name_ar": "عطل مشغل صمام التعبئة الهوائي / تعليق الصمام",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "valve_solenoid_energized", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "liquid_flow_detected", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "filling_pump_running", "operator": "==", "expected_value": true, "weight": 2}
+    ],
+    "explanation_en": "PLC energizes the filling valve solenoid and pump is running, but no liquid flow is detected through the dispensing nozzle.",
+    "explanation_ar": "الـ PLC يغذي ملف صمام التعبئة والمضخة تعمل، لكن لا يوجد أي تدفق للسائل عبر فوهة التعبئة.",
+    "possible_causes_en": [
+      "Pneumatic solenoid valve pilot coil burned out or air line kinked",
+      "Sanitary diaphragm valve seal stuck closed due to sugary product crystallization",
+      "Main air header supply pressure below 5.5 bar"
+    ],
+    "possible_causes_ar": [
+      "احتراق ملف الصمام الهوائي (Solenoid) أو انثناء خرطوم الهواء",
+      "التصاق ديافرام الصمام الصحي بسبب تبلور السوائل السكرية",
+      "انخفاض ضغط شبكة الهواء المضغوط عن 5.5 بار"
+    ],
+    "recommendations_en": [
+      "1. Check pneumatic pressure gauge on filling valve manifold (minimum 6 bar).",
+      "2. Test manual override button on solenoid valve body.",
+      "3. Disassemble sanitary clamp, clean valve seal and seat with warm CIP solution."
+    ],
+    "recommendations_ar": [
+      "1. افحص عداد ضغط الهواء على مسطرة صمامات التعبئة (6 بار كحد أدنى).",
+      "2. اختبر زر التشغيل اليدوي (Manual Override) على جسم الصمام الهوائي.",
+      "3. فك الكلبس الصحي ونظف ديافرام الصمام ومقعده بمحلول الغسيل الدافئ (CIP)."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-003",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-NOZZLE-CLOG",
+    "fault_name_en": "Dispensing Nozzle Clogged / Drip Screen Obstructed",
+    "fault_name_ar": "انسداد فوهة التعبئة / انسداد شبكة منع التنقيط",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "valve_solenoid_energized", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "filling_pump_running", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "nozzle_pressure_high", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "liquid_flow_rate", "operator": "==", "expected_value": "ABNORMAL_LOW", "weight": 3}
+    ],
+    "explanation_en": "Nozzle line pressure is excessively high while flow rate is restricted below minimum thresholds. Indicates clogged anti-drip nozzle mesh.",
+    "explanation_ar": "ضغط خط الفوهة مرتفع جداً بينما معدل التدفق منخفض عن المعدل الطبيعي. يشير هذا لانسداد شبكة منع التنقيط في طرف الفوهة.",
+    "possible_causes_en": [
+      "Product pulp, solid foreign particulate or dried crust in nozzle tip",
+      "Anti-drip mesh screen clogged with sediment",
+      "Nozzle dive cylinder not descending fully into bottle neck"
+    ],
+    "possible_causes_ar": [
+      "تكتل شوائب أو بقايا سائل مجفف داخل طرف فوهة التعبئة",
+      "انسداد شبكة منع التنقيط برواسب صلبة",
+      "عدم نزول أسطوانة غطس الفوهة بالكامل داخل عنق الزجاجة"
+    ],
+    "recommendations_en": [
+      "1. Stop filling station and depressurize dosing manifold.",
+      "2. Remove nozzle tip, inspect and flush anti-drip mesh screen.",
+      "3. Execute flush CIP cycle before resuming production."
+    ],
+    "recommendations_ar": [
+      "1. أوقف محطة التعبئة وفرغ الضغط من خط التوزيع.",
+      "2. فك طرف الفوهة وافصل شبكة منع التنقيط واغسلها جيداً.",
+      "3. قم بتشغيل دورة غسيل CIP قبل استئناف التعبئة."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-004",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-UNDERFILL",
+    "fault_name_en": "Underfill / Flowmeter Calibration Drift",
+    "fault_name_ar": "نقص حجم التعبئة / انحراف معايرة مقياس التدفق",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "filling_cycle_completed", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "fill_volume_status", "operator": "==", "expected_value": "UNDERFILL", "weight": 3}
+    ],
+    "explanation_en": "Bottles exiting filling station have liquid levels below the legal net volume specification.",
+    "explanation_ar": "الزجاجات الخارجة من محطة التعبئة تحتوي على مستوى سائل أقل من الحجم الصافي المعتمد.",
+    "possible_causes_en": [
+      "Electromagnetic flow meter K-factor pulse drift",
+      "Air bubbles / foaming in liquid supply line causing premature meter cutoff",
+      "Dosing pump stroke length mechanical adjustment loose"
+    ],
+    "possible_causes_ar": [
+      "انحراف معامل النبضات (K-Factor) في مقياس التدفق الكهرومغناطيسي",
+      "وجود فقاعات هواء أو رغوة في خط التغذية تسبب قطع التدفق مبكراً",
+      "ارتخاء مسمار ضبط مشوار مضخة الجرعات الميكانيكية"
+    ],
+    "recommendations_en": [
+      "1. Perform gravimetric check (weigh sample of 10 filled bottles on precision scale).",
+      "2. Check deaerator tank and bleed air from supply manifold.",
+      "3. Adjust fill volume pulse target in HMI recipe parameters."
+    ],
+    "recommendations_ar": [
+      "1. قم بفحص وزني (وزن عينة من 10 قوارير بميزان دقيق).",
+      "2. افحص خزان طرد الهواء ونفس الهواء المحبوس في خط التوزيع.",
+      "3. عدل عدد نبضات الحجم المستهدف في صفحة وصفة التشغيل (HMI Recipe)."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-005",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-OVERFILL",
+    "fault_name_en": "Overfill / Valve Dripping / Slow Closing",
+    "fault_name_ar": "زيادة في حجم التعبئة / تسريب وتنقيط الصمام بعد الإغلاق",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "filling_cycle_completed", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "fill_volume_status", "operator": "==", "expected_value": "OVERFILL", "weight": 3}
+    ],
+    "explanation_en": "Dispensed volume exceeds upper tolerance limits, causing product spillage onto bottle shoulder.",
+    "explanation_ar": "الحجم المعبأ يتجاوز حد التفاوت الأقصى، مما يسبب انسكاب السائل على رقبة الزجاجة وجسم السير.",
+    "possible_causes_en": [
+      "Sluggish filling valve closing due to worn pneumatic actuator return spring",
+      "Damaged valve seat elastomeric O-ring allowing continuous weeping",
+      "Overpressurized product buffer tank header"
+    ],
+    "possible_causes_ar": [
+      "بطء إغلاق صمام التعبئة بسبب ضعف سوستة الإرجاع الهوائية",
+      "تلف أورنج المقعد المطاطي للصمام مما يسبب تسريباً مستمراً",
+      "ضغط زائد داخل خزان السائل المغذي لمحطة التعبئة"
+    ],
+    "recommendations_en": [
+      "1. Inspect valve closure response time and replace worn O-ring seals.",
+      "2. Regulate liquid supply header pressure to 1.8 - 2.2 bar.",
+      "3. Recalibrate recipe dosage cutoff timing."
+    ],
+    "recommendations_ar": [
+      "1. راقب سرعة استجابة إغلاق الصمام واستبدل حلقات السيليكون/الأورنج التالفة.",
+      "2. اضبط ضغط تغذية السائل الرئيسي ليكون بين 1.8 إلى 2.2 بار.",
+      "3. أعد معايرة زمن قطع الجرعة في شاشة التحكم."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-006",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-PUMP-CAVITATION",
+    "fault_name_en": "Filling Pump Cavitation / Suction Air Leak",
+    "fault_name_ar": "تكوف مضخة التعبئة (Cavitation) / تسريب هواء بخط السحب",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "filling_pump_running", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "pump_abnormal_sound", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "liquid_flow_rate", "operator": "==", "expected_value": "PULSATING_UNSTABLE", "weight": 3}
+    ],
+    "explanation_en": "Rotary lobe filling pump produces rattling gravel noise with erratic pressure pulsations, characteristic of fluid vapor bubble implosion.",
+    "explanation_ar": "مضخة التعبئة تصدر صوتاً يشبه قرقعة الحصى مع تذبذب عنيف في الضغط، وهي علامة واضحة على ظاهرة التكوف وفقاعات الهواء في خط السحب.",
+    "possible_causes_en": [
+      "Suction strainer / basket filter clogged with fruit solids",
+      "Suction pipe clamp tri-clamp gasket leaking atmospheric air",
+      "High liquid viscosity at low batch temperature"
+    ],
+    "possible_causes_ar": [
+      "انسداد فلتر خط السحب قبل المضخة بالشوائب",
+      "تسريب هواء جوي من جوانات ربط مواسير السحب",
+      "لزوجة عالية للسائل نتيجة انخفاض درجة حرارة التشغيل"
+    ],
+    "recommendations_en": [
+      "1. Stop pump immediately to prevent impeller damage.",
+      "2. Dismantle and clean sanitary suction basket strainer.",
+      "3. Tighten tri-clamp ferrules and replace damaged EPDM gaskets."
+    ],
+    "recommendations_ar": [
+      "1. أوقف المضخة فوراً لمنع تآكل الريش الداخلية.",
+      "2. فك ونظف مصفاة خط السحب الصحية.",
+      "3. أحكم ربط كلبسات المواسير واستبدل الجوانات التالفة."
+    ]
+  },
+  {
+    "rule_id": "R-FIL-007",
+    "station": "FILLING",
+    "fault_code": "FLT-FIL-DIVE-CYL-STUCK",
+    "fault_name_en": "Nozzle Diving Pneumatic Cylinder Stroke Timeout",
+    "fault_name_ar": "تعليق أسطوانة غطس فوهات التعبئة / تأخر زمن المشوار",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "filling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "dive_cylinder_descend_cmd", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "dive_cylinder_down_sensor", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "PLC commanded the bottom-up filling dive carriage to descend inside bottles, but the bottom magnetic reed switch did not confirm position within 800ms.",
+    "explanation_ar": "أرسل الـ PLC أمراً لغطس فوهات التعبئة داخل القوارير، لكن حساس الموضع السفلي لم يؤكد الوصول خلال 800 مللي ثانية.",
+    "possible_causes_en": [
+      "Linear ball guide bearings dry or binding on stainless steel guide pillars",
+      "Pneumatic rodless cylinder magnetic decouple",
+      "Magnetic cylinder reed switch shifted along T-slot"
+    ],
+    "possible_causes_ar": [
+      "جفاف أو قفش رولمان بلي مجاري الحركة الخطية على أعمدة التوجيه",
+      "انفصال القوة المغناطيسية لأسطوانة الغطس عديمة الذراع (Rodless Cylinder)",
+      "تحرك حساس الموضع المغناطيسي من مكانه على مجرى الأسطوانة"
+    ],
+    "recommendations_en": [
+      "1. Lubricate vertical guide pillars with FDA approved food-grade grease.",
+      "2. Inspect magnetic reed switch LED and adjust mounting position.",
+      "3. Test cylinder stroke manually with pneumatic hand valve."
+    ],
+    "recommendations_ar": [
+      "1. شحم أعمدة التوجيه الرأسية بشحم غذائي معتمد (Food-Grade Grease).",
+      "2. راقب لمبة الحساس المغناطيسي واضبط موضع تثبيته على الأسطوانة.",
+      "3. اختبر مشوار الأسطوانة يدوياً عبر الصمام الهوائي للتأكد من انسيابية الحركة."
+    ]
+  },
+  {
+    "rule_id": "R-CAP-001",
+    "station": "CAPPING",
+    "fault_code": "FLT-CAP-EMPTY-CHUTE",
+    "fault_name_en": "Cap Feed Chute Empty / Vibratory Feeder Jam",
+    "fault_name_ar": "نفاد الأغطية في مجرى التغذية / انحشار الهزاز",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "capping_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "cap_present_in_chute", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "bottle_under_capper", "operator": "==", "expected_value": true, "weight": 2}
+    ],
+    "explanation_en": "A bottle has arrived at capping station, but the cap track optical sensor detects no caps ready in the pickup chute.",
+    "explanation_ar": "وصلت الزجاجة إلى محطة الإغلاق، لكن حساس مسار الأغطية يشير إلى عدم وجود أغطية جاهزة في مجرى التلقيم.",
+    "possible_causes_en": [
+      "Vibratory bowl feeder empty or amplitude controller off",
+      "Deformed cap jammed sideways in chute neck",
+      "Cap elevator belt motor tripped or stalled"
+    ],
+    "possible_causes_ar": [
+      "وعاء التغذية الاهتزازي فارغ أو وحدة التحكم بالاهتزاز متوقفة",
+      "غطاء مشوه أو منحشر بزاوية مائلة في عنق مجرى التلقيم",
+      "محرك سير رفع الأغطية مفصول أو في حالة توقف"
+    ],
+    "recommendations_en": [
+      "1. Refill bulk cap storage hopper.",
+      "2. Inspect cap gravity chute track and remove jammed/deformed cap.",
+      "3. Verify bowl vibratory feeder controller potentiometer setting."
+    ],
+    "recommendations_ar": [
+      "1. أعد ملء قادوس تخزين الأغطية الرئيسي.",
+      "2. افحص مجرى انزلاق الأغطية وأزل الغطاء المشوه أو المنحشر.",
+      "3. تأكد من ضبط مقياس اهتزاز وعاء التغذية لضمان سرعة تدفق مناسبة."
+    ]
+  },
+  {
+    "rule_id": "R-CAP-002",
+    "station": "CAPPING",
+    "fault_code": "FLT-CAP-TORQUE-SLIP",
+    "fault_name_en": "Capping Head Magnetic Clutch Slip / Loose Cap",
+    "fault_name_ar": "انزلاق قابض العزم المغناطيسي / غطاء غير محكم",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "capping_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "capping_spindle_motor_running", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "cap_applied_to_bottle", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "capping_torque_status", "operator": "==", "expected_value": "LOW_TORQUE", "weight": 3}
+    ],
+    "explanation_en": "Capping head rotates and applies cap, but application torque is below minimum hermetic seal specification, risking product leakage.",
+    "explanation_ar": "رأس التغطية يدور ويركب الغطاء، لكن عزم الربط المقاس أقل من الحد الأدنى المطلوب للإحكام، مما يهدد بتسريب العبوة.",
+    "possible_causes_en": [
+      "Magnetic hysteresis torque clutch worn or decalibrated",
+      "Capping chuck rubber gripping insert worn smooth",
+      "Spindle vertical pneumatic press cylinder pressure low (<4 bar)"
+    ],
+    "possible_causes_ar": [
+      "تآكل أو اختلال معايرة القابض المغناطيسي (Magnetic Clutch)",
+      "تآكل بطانة الكاوتشوك الداخلية لرأس الإمساك بالغطاء (Chuck)",
+      "انخفاض ضغط أسطوانة كبس رأس الإغلاق لأسفل (أقل من 4 بار)"
+    ],
+    "recommendations_en": [
+      "1. Test opening torque using calibrated digital torque tester (target: 1.8 - 2.5 Nm).",
+      "2. Replace worn rubber chuck gripping insert.",
+      "3. Adjust magnetic torque ring scale setting to specified graduation."
+    ],
+    "recommendations_ar": [
+      "1. قس عزم الفتح باستخدام جهاز قياس العزم الرقمي (المستهدف: 1.8 إلى 2.5 نيوتن.متر).",
+      "2. استبدل بطانة الكاوتشوك المتآكلة داخل رأس الربط.",
+      "3. اضبط حلقة تدريج العزم المغناطيسي على القيمة المطلوبة."
+    ]
+  },
+  {
+    "rule_id": "R-CAP-003",
+    "station": "CAPPING",
+    "fault_code": "FLT-CAP-CROSS-THREAD",
+    "fault_name_en": "Cap Cross-Threading / Tilted Cap Fault",
+    "fault_name_ar": "سن مقلوب / تركيب الغطاء مائلاً على قلاووظ الزجاجة",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "capping_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "cap_applied_to_bottle", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "capping_torque_status", "operator": "==", "expected_value": "PREMATURE_HIGH", "weight": 3},
+      {"fact_key": "cap_height_sensor", "operator": "==", "expected_value": "HIGH_TILTED", "weight": 3}
+    ],
+    "explanation_en": "Capping head experienced premature torque spike before reaching final seating depth, and post-capping height sensor confirms tilted cap.",
+    "explanation_ar": "رأس الإغلاق واجه ارتفاعاً مبكراً في العزم قبل الوصول للعمق النهائي، وحساس الارتفاع يؤكد ميلان الغطاء وعدم انطباقه على القلاووظ.",
+    "possible_causes_en": [
+      "Cap pickup shoe out of alignment with bottle neck center",
+      "Bottle neck thread deformed or flashing during blow molding",
+      "Capping spindle descend stroke speed too fast"
+    ],
+    "possible_causes_ar": [
+      "عدم محاذاة لسان تسليم الغطاء مع سنتر عنق الزجاجة",
+      "تشوه أو زوائد بلاستيكية في قلاووظ عنق الزجاجة من مصنع النفخ",
+      "سرعة نزول رأس الكبس عالية جداً"
+    ],
+    "recommendations_en": [
+      "1. Realign cap pickup transfer arm to exact bottle center axis.",
+      "2. Adjust pneumatic flow control restrictor to soften capping spindle descent.",
+      "3. Inspect raw bottle neck thread batch quality."
+    ],
+    "recommendations_ar": [
+      "1. أعد محاذاة ذراع تسليم الغطاء مع المحور المركزي الدقيق لعنق الزجاجة.",
+      "2. اضبط خانق الهواء الهيدروليكي لتنعيم حركة نزول رأس الكبس.",
+      "3. افحص جودة قلاووظ عنق الزجاجات في دفعة الإنتاج."
+    ]
+  },
+  {
+    "rule_id": "R-CAP-004",
+    "station": "CAPPING",
+    "fault_code": "FLT-CAP-MISSING-CAP-SENSOR",
+    "fault_name_en": "Post-Capping Missing Cap Detection Active",
+    "fault_name_ar": "اكتشاف زجاجة بدون غطاء بعد محطة الإغلاق",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "capping_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "bottle_under_capper", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "cap_applied_to_bottle", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Bottle passed under capping spindle but cap was not transferred from chute tongue onto bottle neck.",
+    "explanation_ar": "مرت الزجاجة تحت رأس الإغلاق ولكن لم يتم التقاط الغطاء من لسان المجرى.",
+    "possible_causes_en": [
+      "Cap retaining spring fingers broken or lost spring tension",
+      "Starwheel bottle clamping grip slipping allowing bottle to push down",
+      "Cap vacuum pickup cup cracked or clogged"
+    ],
+    "possible_causes_ar": [
+      "كسر أو ارتخاء سوست أصابع إمساك الأغطية في لسان المجرى",
+      "انزلاق ماسك الزجاجة في النجمة الدوارة مما جعل الزجاجة تهبط لأسفل",
+      "انسداد أو تلف كوب الشفط الهوائي الخاص بالتقاط الغطاء"
+    ],
+    "recommendations_en": [
+      "1. Inspect and replace cap retaining spring leaf.",
+      "2. Check vacuum pressure transducer on cap transfer carousel.",
+      "3. Trigger automatic reject downstream for this uncapped container."
+    ],
+    "recommendations_ar": [
+      "1. افحص واستبدل لسان سوستة تثبيت الأغطية.",
+      "2. افحص حساس ضغط تفريغ الهواء على ذراع نقل الأغطية.",
+      "3. تفعيل أمر الاستبعاد التلقائي للعبوة غير المغطاة في المحطة التالية."
+    ]
+  },
+  {
+    "rule_id": "R-LBL-001",
+    "station": "LABELING",
+    "fault_code": "FLT-LBL-ROLL-EMPTY",
+    "fault_name_en": "Label Roll Depleted / Web Rupture",
+    "fault_name_ar": "نفاد بكرة الملصقات / انقطاع شريط التغذية",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_web_tension_ok", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "label_sensor_detects_label", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Label backing web tension has dropped to zero and label optical sensor sees no paper. Indicates exhausted label reel or snapped web.",
+    "explanation_ar": "شد شريط سحب الملصقات انعدم تماماً والحساس الضوئي لا يرى أي ملصق. يشير هذا لنفاد بكرة الملصقات أو انقطاع الشريط الورقي.",
+    "possible_causes_en": [
+      "Label reel ran out of stock during automatic operation",
+      "Backing paper torn due to excessive unwind dancer arm brake friction",
+      "Label web mis-threaded around guide rollers"
+    ],
+    "possible_causes_ar": [
+      "نفاد بكرة الملصقات بالكامل أثناء التشغيل التلقائي",
+      "تمزق الشريط الخلفي بسبب قوة فرملة زائدة في ذراع الشد (Dancer Arm)",
+      "تمرير خاطئ لمسار الشريط حول درافيل التوجيه"
+    ],
+    "recommendations_en": [
+      "1. Splice or mount a fresh label reel onto the unwind spindle.",
+      "2. Thread backing paper through peel blade and rewind spool per diagram.",
+      "3. Reset dancer arm tension and press Label System Ready."
+    ],
+    "recommendations_ar": [
+      "1. الصق أو ركب بكرة ملصقات جديدة على عمود التغذية.",
+      "2. مرر الشريط عبر شفرة التقشير ودرفيل السحب وفق المخطط الإرشادي.",
+      "3. أعد ضبط ذراع الشد واضغط زر جاهزية نظام وضع الملصقات."
+    ]
+  },
+  {
+    "rule_id": "R-LBL-002",
+    "station": "LABELING",
+    "fault_code": "FLT-LBL-GAP-SEN-CALIB",
+    "fault_name_en": "Label Gap / Contrast Fork Sensor Miscalibration",
+    "fault_name_ar": "اختلال معايرة حساس فواصل الملصقات (Fork Sensor)",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_web_tension_ok", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_feed_motor_running", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_dispense_length_error", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Label feed motor runs continuously or dispenses erratic lengths because the fork sensor fails to detect the gap between consecutive labels.",
+    "explanation_ar": "محرك سحب الملصقات يفرز أطوالاً عشوائية أو يستمر بالدوران لأن حساس الفواصل لا يكتشف الفجوة الشفافة بين الملصقات.",
+    "possible_causes_en": [
+      "Fork sensor teach-in calibration lost after changing label backing transparency",
+      "Dust or adhesive buildup inside optical slot",
+      "Label backing paper fluttering vertically out of sensor detection slot"
+    ],
+    "possible_causes_ar": [
+      "فقدان معايرة الحساس (Teach-in) بعد تغيير نوع أو شفافية ورقة الملصق",
+      "تراكم غبار أو صمغ داخل فتحة القراءة الضوئية للحساس",
+      "اهتزاز الشريط الورقي وخروجه من منتصف فتحة الحساس"
+    ],
+    "recommendations_en": [
+      "1. Clean optical fork slit using compressed air.",
+      "2. Perform sensor Teach procedure (teach label, then teach backing gap).",
+      "3. Ensure label web is kept tight against guide collar."
+    ],
+    "recommendations_ar": [
+      "1. نظف فتحة الحساس الضوئي باستخدام الهواء المضغوط.",
+      "2. نفذ خطوات معايرة الحساس (Teach-in للملصق ثم Teach-in للفراغ الفاصل).",
+      "3. تأكد من إحكام مسار الشريط داخل الموجهات لمنع التذبذب."
+    ]
+  },
+  {
+    "rule_id": "R-LBL-003",
+    "station": "LABELING",
+    "fault_code": "FLT-LBL-PEEL-GLUE-JAM",
+    "fault_name_en": "Peel Blade Adhesive Buildup / Label Wrap-around Jam",
+    "fault_name_ar": "تراكم صمغ على شفرة التقشير / التفاف الملصق على الدرافيل",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_applied_to_bottle", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "label_feed_motor_running", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_wrap_alarm", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Labels are dispensing but sticking to the dispensing edge and wrapping around rubber traction rollers instead of transferring to bottles.",
+    "explanation_ar": "الملصقات تخرج ولكن تلتصق بحافة التقشير وتلتف حول درافيل السحب المطاطية بدلاً من الانتقال لجسم الزجاجة.",
+    "possible_causes_en": [
+      "Excess glue bleeding from label edge adhering to dispensing beak",
+      "Applicator wipe-down brush or sponge roller missing/worn",
+      "Static electricity charge buildup on plastic container surface"
+    ],
+    "possible_causes_ar": [
+      "سيلان الغراء من حواف الملصق والتصاقه بشفرة التقشير المعدنية",
+      "تآكل أو تلف فرشاة الفرد والمسح المطاطية",
+      "تراكم شحنات كهروستاتيكية على سطح القوارير البلاستيكية"
+    ],
+    "recommendations_en": [
+      "1. Stop labeler and clean peel beak edge thoroughly with citrus solvent.",
+      "2. Inspect and realign foam applicator sponge roller.",
+      "3. Enable anti-static air ionizer bar at bottle labeling station."
+    ],
+    "recommendations_ar": [
+      "1. أوقف ماكينة الملصقات ونظف حافة شفرة التقشير بمذيب إزالة الغراء.",
+      "2. افحص واضبط درفيل الإسفنج الضاغط لتثبيت الملصق على الزجاجة.",
+      "3. تأكد من عمل قضيب تفريغ الشحنات الاستاتيكية المؤين."
+    ]
+  },
+  {
+    "rule_id": "R-LBL-004",
+    "station": "LABELING",
+    "fault_code": "FLT-LBL-SKEW-ALIGN",
+    "fault_name_en": "Label Application Skew / Spiral Creasing",
+    "fault_name_ar": "ميلان وضع الملصق / تجعد لولبي على جسم الزجاجة",
+    "severity": "LOW",
+    "conditions": [
+      {"fact_key": "labeling_station_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_applied_to_bottle", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "label_alignment_status", "operator": "==", "expected_value": "SKEWED", "weight": 3}
+    ],
+    "explanation_en": "Labels are applied on the bottles but appear slanted or exhibit vertical air creases/bubbles.",
+    "explanation_ar": "الملصقات تُوضع على الزجاجات لكن تظهر مائلة أو تحتوي على فقاعات هواء وتجاعيد طولية.",
+    "possible_causes_en": [
+      "Peel plate angle not parallel to container vertical cylindrical axis",
+      "Bottle wrap-around belt synchronized speed mismatching main conveyor",
+      "Side guide rails allowing bottle tilting during wipe-down phase"
+    ],
+    "possible_causes_ar": [
+      "زاوية شفرة التقشير غير موازية للمحور الرأسي للزجاجة",
+      "سرعة سير اللف والدوران غير متطابقة مع سرعة سير الخط الناقل",
+      "موجهات التثبيت الجانبية واسعة مما يسمح للزجاجة بالميلان أثناء المسح"
+    ],
+    "recommendations_en": [
+      "1. Adjust label head 3-axis pitch/roll vernier dials to align parallel with bottle.",
+      "2. Synchronize wrap-around belt electronic gear ratio in drive parameters.",
+      "3. Tighten bottle stabilizer top belt hold-down pressure."
+    ],
+    "recommendations_ar": [
+      "1. اضبط زوايا رأس الملصقات ثلاثية الأبعاد لتتطابق تماماً مع استقامة الزجاجة.",
+      "2. عاير نسبة التزامن الإلكتروني لسير اللف الدوار في إعدادات السيرفو.",
+      "3. اضغط سير التثبيت العلوي (Top Hold-down Belt) لمنع تذبذب الزجاجة."
+    ]
+  },
+  {
+    "rule_id": "R-VIS-001",
+    "station": "VISION",
+    "fault_code": "FLT-VIS-CAM-COMM-LOST",
+    "fault_name_en": "Industrial Camera GigE / USB3 Communication Timeout",
+    "fault_name_ar": "انقطاع اتصال الكاميرا الصناعية (GigE / USB3 Timeout)",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "vision_system_enabled", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "camera_power_ok", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "camera_communication_active", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Industrial camera has 24V power, but the vision processing PC cannot establish Ethernet TCP/GigE Vision handshake.",
+    "explanation_ar": "الكاميرا الصناعية موصلة بجهد 24V، لكن جهاز معالجة الرؤية الحاسوبية غير قادر على الاتصال ببروتوكول GigE Vision.",
+    "possible_causes_en": [
+      "Industrial RJ45 Ethernet patch cord loose or damaged in cable carrier",
+      "Vision PC network interface card (NIC) IP subnet mismatch",
+      "Industrial camera internal firmware freeze"
+    ],
+    "possible_causes_ar": [
+      "ارتخاء أو تلف كابل إيثرنت RJ45 الصناعي في مجرى الكابلات",
+      "اختلاف عنوان الآي بي (IP Subnet) في كارت شبكة جهاز الرؤية",
+      "تجمد أو تعليق في نظام تشغيل الكاميرا المدمج (Firmware)"
+    ],
+    "recommendations_en": [
+      "1. Check link and activity LEDs on camera Ethernet port.",
+      "2. Ping camera IP address from vision computer terminal.",
+      "3. Power cycle 24VDC camera breaker and restart vision service."
+    ],
+    "recommendations_ar": [
+      "1. افحص لمبات البيان (Link/Activity) على منفذ شبكة الكاميرا.",
+      "2. قم بعمل Ping لعنوان IP الكاميرا من جهاز الرؤية للتأكد من الشبكة.",
+      "3. افصل قاطع تغذية الكاميرا 24VDC وأعد تشغيله ثم أعد تشغيل برنامج الرؤية."
+    ]
+  },
+  {
+    "rule_id": "R-VIS-002",
+    "station": "VISION",
+    "fault_code": "FLT-VIS-LIGHT-FAIL",
+    "fault_name_en": "Vision Strobe LED Ring Illumination Failure",
+    "fault_name_ar": "عطل إضاءة الفحص البصري الفلاشية (Strobe LED Ring)",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "vision_system_enabled", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "camera_communication_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "lighting_strobe_active", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "captured_image_exposure", "operator": "==", "expected_value": "DARK_UNDEREXPOSED", "weight": 3}
+    ],
+    "explanation_en": "Camera triggers and captures images, but captured frames are pitch dark because the strobe lighting controller failed to flash.",
+    "explanation_ar": "الكاميرا تلتقط الصور ولكن الإطارات مظلمة تماماً لأن وحدة التحكم بإضاءة الفلاش لم تطلق الومضة أثناء الالتقاط.",
+    "possible_causes_en": [
+      "Strobe controller trigger optocoupler input wire broken",
+      "24V strobe power pack over-temperature shutdown",
+      "LED ring light array burned out or cable unplugged"
+    ],
+    "possible_causes_ar": [
+      "انقطاع سلك إشارة التزامن (Strobe Trigger) القادم من الكاميرا لوحدة الإضاءة",
+      "فصل حماية الحرارة الزائدة في محول إضاءة الفلاش 24V",
+      "تلف مصفوفة ليدات الإضاءة الدائرية أو انفصال كابلها"
+    ],
+    "recommendations_en": [
+      "1. Test strobe unit in continuous mode to verify LED health.",
+      "2. Check camera digital output trigger signal with oscilloscope/multimeter.",
+      "3. Replace faulty strobe controller or LED light ring."
+    ],
+    "recommendations_ar": [
+      "1. اختبر وحدة الإضاءة في الوضع المستمر (Continuous) للتأكد من سلامة الليدات.",
+      "2. افحص إشارة القدح الرقمية الخارجة من الكاميرا بجهاز الفحص.",
+      "3. استبدل وحدة التحكم بالإضاءة الفلاشية أو حلقة الليد التالفة."
+    ]
+  },
+  {
+    "rule_id": "R-VIS-003",
+    "station": "VISION",
+    "fault_code": "FLT-VIS-OPT-BLUR",
+    "fault_name_en": "Camera Lens Out of Focus / Contaminated Protective Window",
+    "fault_name_ar": "عدم وضوح بؤرة العدسة / تلوث زجاج حماية الكاميرا",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "vision_system_enabled", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "lighting_strobe_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "camera_communication_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "image_clarity_score", "operator": "==", "expected_value": "BLURRED", "weight": 3}
+    ],
+    "explanation_en": "Vision algorithm detects edge contrast degradation below sharp inspection thresholds due to blurred optics or dirty enclosure glass.",
+    "explanation_ar": "خوارزمية الرؤية ترصد انخفاض تباين حواف الصورة عن المعايير المطلوبة بسبب ضبابية العدسة أو اتساخ زجاج صندوق الحماية.",
+    "possible_causes_en": [
+      "Liquid splash mist or greasy dust coating camera enclosure viewing window",
+      "Lens focus ring locking thumb screw loosened due to machine vibration",
+      "Aperture ring shifted causing shallow depth of field"
+    ],
+    "possible_causes_ar": [
+      "رذاذ رطوبة أو تراكم غبار على زجاج نافذة حماية الكاميرا",
+      "ارتخاء برغي تثبيت حلقة التركيز البؤري (Focus Ring) للعدسة بسبب الاهتزازات",
+      "تحرك حلقة فتحة العدسة (Aperture) مما سبب فقدان عمق الميدان"
+    ],
+    "recommendations_en": [
+      "1. Clean camera enclosure glass with optical lens cleaner.",
+      "2. Use calibration target grid to refocus lens and tighten locking screw.",
+      "3. Check camera mounting bracket rigidity."
+    ],
+    "recommendations_ar": [
+      "1. نظف زجاج نافذة حماية الكاميرا بمحلول تنظيف العدسات البصرية.",
+      "2. استخدم لوحة معايرة بؤرية لضبط وضوح العدسة ثم أحكم ربط مسمار التثبيت.",
+      "3. تأكد من متانة وصلابة حامل تثبيت الكاميرا لمنع الاهتزاز."
+    ]
+  },
+  {
+    "rule_id": "R-VIS-004",
+    "station": "VISION",
+    "fault_code": "FLT-VIS-INSPECTION-TIMEOUT",
+    "fault_name_en": "Deep Learning / OCR Inspection Pipeline Execution Timeout",
+    "fault_name_ar": "تجاوز زمن معالجة الفحص البصري / قراءة تاريخ الصلاحية OCR",
+    "severity": "MEDIUM",
+    "conditions": [
+      {"fact_key": "vision_system_enabled", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "camera_communication_active", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "inspection_processing_time_ms", "operator": ">=", "expected_value": 150, "weight": 3}
+    ],
+    "explanation_en": "Image analysis processing time exceeded 150ms cycle limit, resulting in missed bottle inspection trigger windows.",
+    "explanation_ar": "تجاوز زمن معالجة الصور 150 مللي ثانية، مما أدى لفقدان تزامن فحص القوارير المتتابعة على الخط.",
+    "possible_causes_en": [
+      "Vision industrial PC CPU/GPU running at 100% utilization",
+      "Excessive ROI (Region of Interest) area searched in high-resolution image",
+      "Logging debug images to slow mechanical hard drive disk"
+    ],
+    "possible_causes_ar": [
+      "استهلاك المعالج الرسومي/المركزي (GPU/CPU) في جهاز الرؤية بنسبة 100%",
+      "تحديد مساحة فحص واسعة جداً (ROI) في صورة عالية الدقة دون داعٍ",
+      "حفظ الصور وسجلات الفحص على قرص صلب بطيء أثناء الإنتاج"
+    ],
+    "recommendations_en": [
+      "1. Optimize tool Region of Interest (ROI) bounding boxes.",
+      "2. Disable live image disk logging in production runtime.",
+      "3. Verify GPU hardware acceleration is active in vision runtime."
+    ],
+    "recommendations_ar": [
+      "1. قلص مربعات مناطق الاهتمام (ROI) للتركيز فقط على منطقة الفحص.",
+      "2. أوقف خيار حفظ الصور التجريبية على الهارد ديسك أثناء التشغيل الفعلي.",
+      "3. تأكد من تفعيل التسريع العتادي لكرت الشاشة (GPU Acceleration)."
+    ]
+  },
+  {
+    "rule_id": "R-REJ-001",
+    "station": "REJECT",
+    "fault_code": "FLT-REJ-CYLINDER-SEIZED",
+    "fault_name_en": "Pneumatic Reject Pusher Piston Seized / Low Air Pressure",
+    "fault_name_ar": "عطل أسطوانة دفع المعيب الهوائية / انخفاض ضغط الهواء",
+    "severity": "CRITICAL",
+    "conditions": [
+      {"fact_key": "reject_trigger_command", "operator": "==", "expected_value": true, "weight": 3},
+      {"fact_key": "reject_piston_extended_sensor", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "defective_bottle_left_line", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Vision system commanded rejection of a non-conforming container, but the pneumatic pusher cylinder failed to extend, allowing defective product to pass into good product stream!",
+    "explanation_ar": "نظام الرؤية أرسل أمر استبعاد لعبوة معيبة، لكن أسطوانة الدفع الهوائية لم تخرج، مما سمح بمرور العبوة المعيبة إلى مسار الإنتاج السليم!",
+    "possible_causes_en": [
+      "5/2 way pneumatic solenoid valve stuck or pilot coil dead",
+      "Piston rod bent or cylinder internal seal scored and blown",
+      "Pneumatic pressure regulator set below 5.0 bar threshold"
+    ],
+    "possible_causes_ar": [
+      "تعليق صمام التوجيه الهوائي 5/2 أو احتراق ملف التشغيل الكهربائي",
+      "انثناء ذراع البستم أو تلف السيلات الداخلية لأسطوانة الهواء",
+      "انخفاض ضغط منظم الهواء المخصص للمحطة عن 5.0 بار"
+    ],
+    "recommendations_en": [
+      "1. Halt production line immediately to prevent contamination of downstream packaging.",
+      "2. Test manual stroke override on reject solenoid valve.",
+      "3. Verify air pressure at reject FRL unit (must be >= 6.0 bar).",
+      "4. Replace cylinder or rebuild seals if cylinder is mechanically locked."
+    ],
+    "recommendations_ar": [
+      "1. أوقف خط الإنتاج فوراً لمنع تسرب العبوات المعيبة إلى قسم التعبئة النهائية.",
+      "2. اختبر ذراع التشغيل اليدوي على صمام استبعاد العبوات.",
+      "3. تأكد من قراءة مقياس ضغط الهواء لوحدة الاستبعاد (يجب ألا تقل عن 6.0 بار).",
+      "4. استبدل الأسطوانة الهوائية أو طقم الحشو في حال وجود قفش ميكانيكي."
+    ]
+  },
+  {
+    "rule_id": "R-REJ-002",
+    "station": "REJECT",
+    "fault_code": "FLT-REJ-BIN-FULL",
+    "fault_name_en": "Reject Collection Bin Full Optical Barrier Active",
+    "fault_name_ar": "امتلاء صندوق تجميع العبوات المعيبة (Reject Bin Full)",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "reject_bin_level_sensor", "operator": "==", "expected_value": "FULL", "weight": 3},
+      {"fact_key": "reject_mechanism_interlocked", "operator": "==", "expected_value": true, "weight": 2}
+    ],
+    "explanation_en": "The reject container optical level switch has been blocked continuously for >5 seconds. System paused to prevent reject chute blockage.",
+    "explanation_ar": "حساس المستوى الضوئي لصندوق العبوات المستبعدة محجوب باستمرار لأكثر من 5 ثوانٍ. توقف النظام لحماية مجرى التفريغ من التكدس.",
+    "possible_causes_en": [
+      "Collection tote container filled to top capacity with rejected bottles",
+      "Bottle stuck directly in front of reject bin optical level eye"
+    ],
+    "possible_causes_ar": [
+      "امتلاء صندوق تجميع القوارير المستبعدة بالكامل",
+      "استقرار زجاجة منحشرة مباشرة أمام عين الحساس الضوئي للصندوق"
+    ],
+    "recommendations_en": [
+      "1. Empty and clear the reject bin.",
+      "2. Check that the optical sensor lenses at top of bin are clean and unobstructed.",
+      "3. Press Station Reset on HMI to resume reject monitoring."
+    ],
+    "recommendations_ar": [
+      "1. فرغ صندوق العبوات المستبعدة وأعد تركيبه في مكانه.",
+      "2. تأكد من نظافة عدسات الحساس الضوئي أعلى الصندوق وخلوها من أي عوائق.",
+      "3. اضغط زر إعادة الضبط (Reset) في شاشة التشغيل لاستئناف العمل."
+    ]
+  },
+  {
+    "rule_id": "R-REJ-003",
+    "station": "REJECT",
+    "fault_code": "FLT-REJ-TIMING-SYNC",
+    "fault_name_en": "Reject Stroke Timing Delay / Position Encoder Offset",
+    "fault_name_ar": "تأخر توقيت ضربة الاستبعاد / خطأ تزامن الإنكودر",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "reject_trigger_command", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "reject_piston_extended_sensor", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "reject_timing_mismatch", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Pneumatic cylinder operates, but the push stroke occurs either too early or too late, missing the target bottle or crushing an adjacent bottle.",
+    "explanation_ar": "الأسطوانة الهوائية تعمل وتتحرك، لكن ضربة الدفع تحدث مبكرة أو متأخرة عن موعدها، مما يفوت الزجاجة المعيبة أو يصدم زجاجة أخرى مجاورة.",
+    "possible_causes_en": [
+      "Shift register encoder tracking pulses misconfigured after line speed change",
+      "Exhaust speed controller (flow restrictor) on cylinder loose and changed stroke speed",
+      "Bottle pitch spacing erratic due to upstream belt surge"
+    ],
+    "possible_causes_ar": [
+      "خطأ في معايرة نبضات تتبع الإنكودر (Shift Register) بعد تعديل سرعة الخط",
+      "ارتخاء خانق سرعة تفريغ الهواء على الأسطوانة مما غير زمن خروج البستم",
+      "عدم انتظام المسافات البينية بين القوارير بسبب تذبذب سرعة السير"
+    ],
+    "recommendations_en": [
+      "1. Check encoder tracking distance parameter in PLC reject configuration.",
+      "2. Adjust cylinder pneumatic exhaust needle valves for repeatable 80ms stroke response.",
+      "3. Verify infeed starwheel indexing pitch."
+    ],
+    "recommendations_ar": [
+      "1. راجع مسافة التتبع المبرمجة لنبضات الإنكودر في إعدادات الـ PLC.",
+      "2. اضبط محبس خانق الهواء على الأسطوانة لضمان زمن استجابة مقداره 80 مللي ثانية.",
+      "3. تأكد من ثبات المسافة بين القوارير الخارجة من النجمة الدوارة."
+    ]
+  },
+  {
+    "rule_id": "R-PLC-001",
+    "station": "SAFETY_PLC",
+    "fault_code": "FLT-PLC-SAFETY-TRIP",
+    "fault_name_en": "Master Safety Relay Tripped / Dual-Channel Cross-Fault",
+    "fault_name_ar": "فصل ريليه الأمان الرئيسي / عطل تطابق القناتين (Dual Channel)",
+    "severity": "CRITICAL",
+    "conditions": [
+      {"fact_key": "main_safety_relay_healthy", "operator": "==", "expected_value": false, "weight": 3},
+      {"fact_key": "safety_channel_discrepancy", "operator": "==", "expected_value": true, "weight": 3}
+    ],
+    "explanation_en": "Safety relay (e.g. Pilz / Siemens Safety) detected channel 1 and channel 2 discrepancy exceeding 500ms tolerance, locking all main contactors.",
+    "explanation_ar": "ريليه الأمان الرئيسي رصد عدم تطابق بين القناة الأولى والثانية بفارق زمني تجاوز 500 مللي ثانية، مما أغلق جميع موصلات القدرة الرئيسية للماكينة.",
+    "possible_causes_en": [
+      "One contact welded or burned on an emergency stop push button",
+      "Short circuit to 24V on safety input test pulse lines",
+      "Safety gate magnetic switch contact bounce"
+    ],
+    "possible_causes_ar": [
+      "التصاق أو احتراق إحدى التماسات داخل زر إيقاف الطوارئ",
+      "قفلة كهربائية مع خط 24V على خطوط نبضات الاختبار (Test Pulses)",
+      "ارتداد ميكانيكي في حساس الأمان المغناطيسي لبوابة الحماية"
+    ],
+    "recommendations_en": [
+      "1. Check diagnostic LEDs on Safety Relay module (Ch1 vs Ch2 status).",
+      "2. Measure resistance across both contacts of each E-Stop button.",
+      "3. Replace faulty safety switch before resetting master safety module."
+    ],
+    "recommendations_ar": [
+      "1. افحص لمبات البيان على ريليه الأمان لتحديد القناة المتوقفة (Ch1 أو Ch2).",
+      "2. قس مقاومة التلامس لكلا القناتين على كل زر طوارئ بالخط.",
+      "3. استبدل مفتاح الأمان التالف قبل إعادة تصفير وحدة الأمان الرئيسية."
+    ]
+  },
+  {
+    "rule_id": "R-PLC-002",
+    "station": "SAFETY_PLC",
+    "fault_code": "FLT-PLC-BUS-TIMEOUT",
+    "fault_name_en": "PROFINET / Modbus Remote IO Bus Communication Lost",
+    "fault_name_ar": "انقطاع شبكة الاتصال الصناعي (PROFINET / Modbus IO Lost)",
+    "severity": "CRITICAL",
+    "conditions": [
+      {"fact_key": "plc_cpu_running", "operator": "==", "expected_value": true, "weight": 2},
+      {"fact_key": "fieldbus_io_healthy", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "PLC CPU is in RUN mode, but the fieldbus master lost cyclic communication with one or more distributed remote IO stations.",
+    "explanation_ar": "وحدة المعالجة المركزية للـ PLC في وضع التشغيل (RUN)، لكنها فقدت الاتصال مع وحدات المداخل والمخارج الطرفية (Remote IO).",
+    "possible_causes_en": [
+      "Damaged industrial Ethernet PROFINET cable or faulty unmanaged switch",
+      "24V auxiliary power drop at remote IO island rack",
+      "Node address / IP conflict on industrial network"
+    ],
+    "possible_causes_ar": [
+      "تلف كابل PROFINET الأخضر أو عطل في سويتش الشبكة الصناعية",
+      "انقطاع تغذية 24V عن لوحة وحدات الـ Remote IO الطرفية",
+      "تعارض في عنوان الـ IP أو اسم العقدة (Device Name) على الشبكة"
+    ],
+    "recommendations_en": [
+      "1. Inspect BF (Bus Fault) and SF (System Fault) LEDs on PLC rack.",
+      "2. Verify power supply to all remote junction boxes.",
+      "3. Test industrial Ethernet patch cables with cable certifier."
+    ],
+    "recommendations_ar": [
+      "1. راقب لمبات BF (Bus Fault) و SF (System Fault) على واجهة الـ PLC.",
+      "2. تأكد من وصول تغذية الـ 24V لجميع لوحات التوزيع الطرفية.",
+      "3. افحص كابلات شبكة الإيثرنت الصناعية بجهاز اختبار الشبكات."
+    ]
+  },
+  {
+    "rule_id": "R-PLC-003",
+    "station": "SAFETY_PLC",
+    "fault_code": "FLT-PLC-CABINET-TEMP",
+    "fault_name_en": "Control Cabinet Thermal Overload / Cooler Failure",
+    "fault_name_ar": "ارتفاع حرارة لوحة التحكم الكهربائية / عطل مكيف اللوحة",
+    "severity": "HIGH",
+    "conditions": [
+      {"fact_key": "cabinet_temperature_celsius", "operator": ">=", "expected_value": 50, "weight": 3},
+      {"fact_key": "cabinet_air_conditioner_running", "operator": "==", "expected_value": false, "weight": 2}
+    ],
+    "explanation_en": "Internal electrical control cabinet temperature has exceeded 50°C safety threshold while the cabinet cooling unit is stopped.",
+    "explanation_ar": "تجاوزت درجة الحرارة داخل لوحة الكهرباء الرئيسية 50 درجة مئوية بينما مكيف اللوحة متوقف عن العمل.",
+    "possible_causes_en": [
+      "Cabinet cooling AC unit compressor thermal trip or clogged condenser filter",
+      "Cabinet door left ajar causing internal condensation and loss of cooling",
+      "Exhaust fan motor failure"
+    ],
+    "possible_causes_ar": [
+      "فصل كمبروسر مكيف اللوحة بسبب انسداد فلتر المكثف بالغبار",
+      "ترك باب لوحة الكهرباء مفتوحاً مما يسبب فقدان التبريد وتكثف الرطوبة",
+      "عطل مروحة طرد الهواء الساخن"
+    ],
+    "recommendations_en": [
+      "1. Clean or replace air intake filter mats on cabinet doors.",
+      "2. Inspect and reset circuit breaker for cabinet air conditioning unit.",
+      "3. Ensure all cabinet doors are closed and latched properly."
+    ],
+    "recommendations_ar": [
+      "1. نظف أو استبدل فلاتر سحب الهواء على أبواب اللوحة الكهربائية.",
+      "2. افحص وأعد تشغيل القاطع الكهربائي الخاص بمكيف اللوحة.",
+      "3. تأكد من إحكام إغلاق أبواب اللوحة لحفظ البرودة ومنع دخول الأتربة."
+    ]
+  },
+  {
+    "rule_id": "R-PLC-004",
+    "station": "SAFETY_PLC",
+    "fault_code": "FLT-PLC-AIR-MAIN-DROP",
+    "fault_name_en": "Plant Main Compressed Air Header Pressure Drop (<5.0 Bar)",
+    "fault_name_ar": "هبوط ضغط خط الهواء المضغوط الرئيسي للمصنع (أقل من 5 بار)",
+    "severity": "CRITICAL",
+    "conditions": [
+      {"fact_key": "main_air_pressure_bar", "operator": "<", "expected_value": 5.0, "weight": 3},
+      {"fact_key": "main_air_pressure_switch", "operator": "==", "expected_value": false, "weight": 3}
+    ],
+    "explanation_en": "Factory main pneumatic pressure is below 5.0 bar minimum threshold. All pneumatic actuators (filling, capping chuck, reject pusher) will operate sluggishly or fail.",
+    "explanation_ar": "انخفض ضغط الهواء الرئيسي للماكينة عن 5.0 بار. هذا يهدد بفشل أو بطء جميع المشغلات الهوائية في المحطات (صمامات التعبئة، مكابس الأغطية، وبساتم الاستبعاد).",
+    "possible_causes_en": [
+      "Plant central air compressor trip or air receiver tank depleted",
+      "Main air filter regulator (FRL) auto-drain stuck open or leaking",
+      "Major ruptured pneumatic main hose in overhead line"
+    ],
+    "possible_causes_ar": [
+      "فصل كمبروسر الهواء المركزي للمصنع أو نفاد خزان تجميع الهواء",
+      "تعليق صمام تصريف مياه الفلتر الرئيسي (FRL) في وضع الفتح المستمر",
+      "انفجار خرطوم هواء رئيسي في التغذية العلوية للخط"
+    ],
+    "recommendations_en": [
+      "1. Check central compressor room status and air storage pressure.",
+      "2. Inspect main line shut-off safety valve and FRL filter drain bowl.",
+      "3. Do not resume production until pressure recovers above 6.5 bar."
+    ],
+    "recommendations_ar": [
+      "1. تأكد من عمل كمبروسرات المصنع المركزية وضغط خزان الهواء.",
+      "2. افحص محبس الهواء الرئيسي وفلتر فصل المياه والزيت (FRL).",
+      "3. لا تستأنف الإنتاج حتى يستقر ضغط الهواء فوق 6.5 بار."
+    ]
+  }
+]
